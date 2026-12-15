@@ -1,7 +1,8 @@
 # A searchable metadata network graph for microbiome metabolomics
-We created microbiomeMASST, a metadata-driven network graph that maps metabolites across 467 available datasets with 144,424 mass spectrometry files from humans, animals, and microbial culture systems. MicrobiomeMASST integrates monocultures, synthetic communities, and host-associated samples across multiple body sites and plants.
+We created microbiomeMASST, a metadata-driven network graph that maps metabolites across 470 available datasets with 144,428 mass spectrometry files from humans, animals, and microbial culture systems. MicrobiomeMASST integrates monocultures, synthetic communities, and host-associated samples across multiple body sites and plants.
 
-<img width="1122" height="511" alt="Screenshot 2026-08-24 at 1 20 04 PM" src="https://github.com/user-attachments/assets/42d9df82-6f09-4dc5-a702-25779c8d0f94" />
+<img width="922" height="441" alt="Screenshot 2026-12-15 at 1 12 05 PM" src="https://github.com/user-attachments/assets/fae73e8f-0573-4e4f-9c13-8fb3e6967961" />
+
 
 
 # System requirements
