@@ -1,0 +1,10 @@
+Group,Sample group,MatchedFiles,ReferenceFiles,BestCosine,ExampleUSI,SubtreeMatchedFiles,Occurrence
+Homo sapiens_feces,Homo sapiens_feces,51,12861,0.9800,mzspec:MSV000095787:ccms_peak/NIST_omni_1_DDA.mzML:scan:1747,51,0.003965
+3384201,human reference material,47,314,0.9500,mzspec:MSV000093526:peak/mzML/010_Sa15_Water_POS.mzML:scan:31155,47,0.1497
+3384224,Mediterranean-DASH,17,1072,0.9300,mzspec:MSV000088646:ccms_peak/Plate_02_RAW/229898_BL.mzML:scan:1070,17,0.01586
+3384399,river polluted,15,241,0.9800,mzspec:MSV000092487:ccms_peak/Raw/Positive_May/S68_pos_1.mzML:scan:2142,15,0.06224
+Homo sapiens_blood serum,Homo sapiens_blood serum,12,9026,0.9700,mzspec:MSV000092757:peak/05092023-pos-pc18-peaklist/pos_uninf_non_8047_male_59_192_B_E5.mzXML:scan:1768,12,0.001329
+3384931,Group_1_fast_mix_6_72,3,3,0.9600,mzspec:MSV000096589:ccms_peak/raw_rerun/group1_B7T72.mzML:scan:4629,3,1.000
+3384991,Group_3_medium_slow_mix_6_72,3,3,0.7800,mzspec:MSV000096589:ccms_peak/raw_rerun/group3_B7T72_20241026112938.mzML:scan:4666,3,1.000
+Homo sapiens_urine,Homo sapiens_urine,3,2979,0.8400,mzspec:MSV000095726:peak/UMB_220_Duke_MZML/P2_E7_UMB81840.mzML:scan:1564,3,0.001007
+animal_feces,animal_feces,2,108,0.9400,mzspec:MSV000086131:ccms_peak/Feces/Sample-2D5.mzML:scan:1578,2,0.01852

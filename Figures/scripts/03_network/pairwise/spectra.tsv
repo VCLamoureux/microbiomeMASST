@@ -1,0 +1,4 @@
+Spectrum	Node	Annotation	Feature_mz	RT_min	Spectrum_precursor_mz	Source_task	USI
+Query	25762	Desprolyl-enalapril (author annotation)	280.15435083508385	5.279002	280.15435	https://gnps2.org/status?task=a576a2a342764528806f999820ee4633	mzspec:GNPS2:TASK-a576a2a342764528806f999820ee4633-nf_output/clustering/spectra_reformatted.mgf:scan:25762
+Enalapril_6.08	42815	enalapril	377.2068702484914	6.081499	377.2069	https://gnps2.org/status?task=bdd2bea069514fa7871cfe517c388df3	mzspec:GNPS2:TASK-bdd2bea069514fa7871cfe517c388df3-nf_output/clustering/spectra_reformatted.mgf:scan:42815
+Enalapril_6.34	44194	enalapril	377.2069670067056	6.3398743	377.207	https://gnps2.org/status?task=bdd2bea069514fa7871cfe517c388df3	mzspec:GNPS2:TASK-bdd2bea069514fa7871cfe517c388df3-nf_output/clustering/spectra_reformatted.mgf:scan:44194

@@ -1,0 +1,17 @@
+Group,Sample group,MatchedFiles,ReferenceFiles,BestCosine,ExampleUSI,SubtreeMatchedFiles,Occurrence
+3384297,QC_pool_monoculture,14,100,0.8400,mzspec:MSV000097269:peak/mzML/pool_qc_new_members_hCom_5.mzML:scan:6586,14,0.1400
+Mus musculus_ileum,Mus musculus_ileum,7,690,0.8400,mzspec:MSV000096891:ccms_peak/raw/Terminal_ileum_20.mzML:scan:1126,7,0.01014
+Mus musculus_cecum,Mus musculus_cecum,6,967,0.7900,mzspec:MSV000088761:ccms_peak/BAAT_LCMS_files/Antibiotic/Samples/Baat263CE.mzML:scan:2411,6,0.006205
+525338,G000203855 | Lactiplantibacillus plantarum subsp. plantarum ATCC 14917 = JCM 1149 = CGMCC 1.2437,3,12,0.8400,mzspec:MSV000097269:peak/mzML/Lpp_5asa_taurine_conjugates_T72_2.mzML:scan:6562,3,0.2500
+1169286,G000007785 | Enterococcus faecalis DSM 20478,3,12,0.8500,mzspec:MSV000097269:peak/mzML/Ef_5asa_taurine_conjugates_T72_2.mzML:scan:6553,3,0.2500
+Mus musculus_feces,Mus musculus_feces,3,7382,0.8300,mzspec:MSV000097414:peak/Zarrinpar_Wuling_BSH_mice/UDCA_aminoacids.mzML:scan:970,3,0.0004064
+A0A3Q0NGD6,A0A3Q0NGD6_Listeria monocytogenes EGD,3,5,0.7800,mzspec:MSV000097665:peak/mzML/Rep1/P2_G1_Listeria_BSH_A0A3Q0NGD6.mzML:scan:3972,3,0.6000
+428126,G000154805 | Thomasclavelia spiroformis DSM 1552,2,2,0.8500,mzspec:MSV000095648:peak/mzml_2/Clostridium_spiroforme_DSM_1552_1.mzML:scan:2655,2,1.000
+451640,G025148785 | Catenibacterium mitsuokai DSM 15897,2,2,0.8200,mzspec:MSV000095648:peak/mzml_2/Catenibacterium_mitsuokai_DSM_15897_2.mzML:scan:2710,2,1.000
+525362,Ligilactobacillus ruminis ATCC 25644,2,2,0.7500,mzspec:MSV000095648:peak/mzml_2/Lactobacillus_ruminis_ATCC_25644_2.mzML:scan:2638,2,1.000
+57,G001454945 | Intestinimonas butyriciproducens DSM 26588,1,2,0.7500,mzspec:MSV000095648:peak/mzml_2/Intestinimonas_butyriciproducens_DSM_26588_2.mzML:scan:2668,1,0.5000
+411468,G000154505 | Clostridium scindens ATCC 35704,1,395,0.7300,mzspec:MSV000088570:ccms_peak/In_Vitro_RAW_Data/Plate_D_In_VITRO/Clostridium_scindens_ATCC35704_T72_BileSaltsAdded.mzML:scan:1313,1,0.002532
+3384268,"ampicillin, vancomycin",1,1372,0.7800,mzspec:MSV000082049:ccms_peak/Plate_7/6_34.mzML:scan:1602,1,0.0007289
+A0A1C5PCN0,A0A1C5PCN0_uncultured Clostridium sp.,1,5,0.7500,mzspec:MSV000097665:peak/mzML/Rep1/P1_G2_cluster44_A0A1C5PCN0.mzML:scan:3981,1,0.2000
+Mus musculus_jejunum,Mus musculus_jejunum,1,323,0.7500,mzspec:MSV000083004:ccms_peak/Bile_acid_gavage_experiment/PD1_11_BA8_01_16692.mzML:scan:1866,1,0.003096
+A0A1Q6JXM9,A0A1Q6JXM9_Clostridium sp. 26_21,1,5,0.7400,mzspec:MSV000097665:peak/mzML/Rep1/P1_F11_cluster564_A0A1Q6JXM9.mzML:scan:3971,1,0.2000

@@ -1,0 +1,12 @@
+Group,Sample group,MatchedFiles,ReferenceFiles,BestCosine,ExampleUSI,SubtreeMatchedFiles,Occurrence
+Homo sapiens_feces,Homo sapiens_feces,40,12861,0.8100,mzspec:MSV000097110:ccms_peak/Plate 3 and 4/P4_C11_364162176.mzML:scan:1923,40,0.003110
+3385054,Bifidobacterium breve (strain not specified),3,12,0.8500,mzspec:MSV000100265:peak/mzML/Plate_2_B_breve_subs_B5.mzML:scan:8070,3,0.2500
+3385057,Bifidobacterium faecale,3,12,0.8500,mzspec:MSV000100265:peak/mzML/Plate_2_B_faecale_subs_B11.mzML:scan:8061,3,0.2500
+3385058,Bifidobacterium stercoris,3,12,0.8400,mzspec:MSV000100265:peak/mzML/Plate_2_B_stercoris_subs_B9.mzML:scan:8059,3,0.2500
+411470,G025152275 | Mediterraneibacter gnavus ATCC 29149,2,8,0.8600,mzspec:MSV000095648:peak/mzml_2/Ruminococcus_gnavus_ATCC_29149_2.mzML:scan:3285,2,0.2500
+470146,G000155875 | Coprococcus comes ATCC 27758,2,32,0.9100,mzspec:MSV000095648:peak/mzml_2/Coprococcus_comes_ATCC_27758_1.mzML:scan:3177,2,0.06250
+1169286,G000007785 | Enterococcus faecalis DSM 20478,2,12,0.8500,mzspec:MSV000097269:peak/mzML/Ef_5asa_taurine_conjugates_T72_2.mzML:scan:8002,2,0.1667
+3384320,blank,2,5724,0.8800,mzspec:MSV000095423:peak/all_files_mzML/LC1_1to100_spiking/Monocultures_CC2_c11_plate3_spike_low_LC1.mzML:scan:3146,2,0.0003494
+435591,G000012845 | Parabacteroides distasonis ATCC 8503,1,20,0.8900,mzspec:MSV000095648:peak/mzml_2/Parabacteroides_distasonis_ATCC_8503_2.mzML:scan:3161,1,0.05000
+518634,G001025175 | Bifidobacterium breve DSM 20213 = JCM 1192,1,2,0.8100,mzspec:MSV000095648:peak/mzml_2/Bifidobacterium_breve_DSM_20213_1.mzML:scan:3257,1,0.5000
+animal_feces,animal_feces,1,108,0.8400,mzspec:MSV000086131:ccms_peak/Feces/Sample-1D5.mzML:scan:2622,1,0.009259

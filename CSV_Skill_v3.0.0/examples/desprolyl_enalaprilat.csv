@@ -1,0 +1,8 @@
+Group,Sample group,MatchedFiles,ReferenceFiles,BestCosine,ExampleUSI,SubtreeMatchedFiles,Occurrence
+3384224,Mediterranean-DASH,14,1072,0.9300,mzspec:MSV000088646:ccms_peak/Plate_04_RAW/247891_Y1.mzML:scan:482,14,0.01306
+Homo sapiens_feces,Homo sapiens_feces,10,12861,0.9200,mzspec:MSV000091381:ccms_peak/U19_MIND_Y3_Raw/P3_B12_5984422.mzML:scan:535,10,0.0007775
+Homo sapiens_blood serum,Homo sapiens_blood serum,4,9026,0.9200,mzspec:MSV000085870:peak/peak/PH697215_pos_IDA.mzXML:scan:2531,4,0.0004432
+3384201,human reference material,3,314,0.7200,mzspec:MSV000093526:peak/mzML/MultiMSranges/015_Sa02_Water_POS_Multi-MS1-Ranges.mzML:scan:20122,3,0.009554
+Homo sapiens_urine,Homo sapiens_urine,2,2979,0.8100,mzspec:MSV000088255:ccms_peak/Urine_NGS065_FragPos.mzML:scan:1929,2,0.0006714
+animal_feces,animal_feces,1,108,0.9400,mzspec:MSV000086131:ccms_peak/Feces/Sample-2D5.mzML:scan:1098,1,0.009259
+Homo sapiens_alveolar system,Homo sapiens_alveolar system,1,947,0.8500,mzspec:MSV000085760:ccms_peak/mzXML/5056.mzML:scan:607,1,0.001056

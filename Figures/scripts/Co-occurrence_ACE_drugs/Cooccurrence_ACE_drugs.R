@@ -1,300 +1,96 @@
-# set working directory
-setwd("~/Library/CloudStorage/OneDrive-UniversityofCalifornia,SanDiegoHealth")
+# Figure 4b, Supplementary Figure 7 and Table S21 | File-level co-occurrence.
+# Adapted from VCLamoureux/microbiomeMASST c5a3325e2f36, MIT license.
+# In 04_ACE run Rscript Cooccurrence_ACE_drugs.R.
+# Calculations use base R. For plots install networkD3, htmlwidgets, ComplexUpset and ggplot2.
+out <- "cooccurrence_results"
+dir.create(out, showWarnings = FALSE)
+save_table <- function(x, file) write.csv(x, file.path(out, file), row.names = FALSE)
+matches <- read.csv("Fig_4b_spectral_matches.csv", check.names = FALSE, fileEncoding = "UTF-8")
+excluded <- read.csv("Dataset_exclusions.csv")[[1L]]
+labels <- c(enalapril = "Enalapril", Enalaprilat = "Enalaprilat",
+            enalapril_proline = "Desprolyl-enalapril",
+            enalaprilat_proline = "Desprolyl-enalaprilat", moexipril = "Moexipril",
+            quinapril = "Quinapril", ramipril = "Ramipril", trandolapril = "Trandolapril")
+stopifnot(setequal(names(labels), unique(matches$compound_name)))
+dataset <- sub("^[^:]+:([^:]+):.*$", "\\1", matches$USI)
+selected <- matches$Cosine >= 0.70 & matches[["Matching Peaks"]] >= 4 & !dataset %in% excluded
+hits <- matches[selected, ]
+ids <- sub(":scan:.*$", "", hits$USI)
+files <- sort(unique(ids))
+by_study <- sub("^[^:]+:([^:]+):.*$", "\\1", files)
+counts <- table(factor(ids, levels = files),
+                factor(hits$compound_name, levels = names(labels), labels = labels))
+mat <- as.data.frame.matrix(counts > 0) * 1L
+names(mat) <- unname(labels)
+stopifnot(nrow(matches) == 4515, nrow(hits) == 3979, length(files) == 684,
+          length(unique(by_study)) == 67, all(rowSums(mat) >= 1))
+E <- rowSums(mat[,1:2]) > 0
+M <- rowSums(mat[,3:4]) > 0
+A <- rowSums(mat[,5:8]) > 0
+group <- ifelse(E & A, "Both groups", ifelse(E, "Enalapril and/or enalaprilat only",
+                 ifelse(A, "Other ACE inhibitors only", "Metabolite only")))
+eligible <- xor(E, A)
+save_table(data.frame(Dataset = by_study, "File identifier" = files, mat,
+  "Retained spectral matches" = rowSums(counts), "Drug group" = group,
+  "Metabolite match" = as.integer(M), "Included in Fisher test" = as.integer(eligible),
+  check.names = FALSE), "presence.csv")
 
-library(tidyverse)
-library(networkD3)
-library(duckplyr)
-library(htmlwidgets)
-library(ComplexUpset)
+# Only this comparison requires mutually exclusive drug groups.
+stopifnot(sum(E & A) == 4, sum(!E & !A) == 5, sum(eligible) == 675)
+tab <- table(factor(E[eligible], levels = c(TRUE, FALSE),
+                    labels = c("Enalapril and/or enalaprilat", "Other ACE inhibitors")),
+             factor(M[eligible], levels = c(TRUE, FALSE), labels = c("Present", "Absent")))
+stopifnot(all(tab == matrix(c(168, 329, 1, 177), nrow = 2, byrow = TRUE)))
+test <- fisher.test(tab, alternative = "two.sided", conf.level = 0.95)
+result <- data.frame(conditional_OR = unname(test$estimate), lower_95 = test$conf.int[1],
+                     upper_95 = test$conf.int[2], p = test$p.value)
+save_table(data.frame(Group = rownames(tab), as.data.frame.matrix(tab), Total = rowSums(tab)),
+           "S21_contingency_table.csv")
+save_table(result, "S21_exact_test.csv")
+print(tab)
+print(result)
 
-#  point towards all the generated files
-files <- list.files(
-  path       = "/Users/vincentlamoureux/Desktop/enalapril_microbiomeMASST_FASST_2",
-  pattern    = "\\.csv$",
-  full.names = TRUE)
+# Pairwise proportions and intersections use all retained files.
+pairs <- do.call(rbind, combn(names(mat), 2, simplify = FALSE, FUN = function(n) {
+  a <- mat[[n[1]]] == 1
+  b <- mat[[n[2]]] == 1
+  both <- sum(a & b)
+  either <- sum(a | b)
+  data.frame(A = n[1], B = n[2], A_count = sum(a), B_count = sum(b),
+             both, either, both_per_A = both/sum(a), both_per_B = both/sum(b),
+             both_per_union = both/either)
+}))
+save_table(pairs, "Pairwise_counts.csv")
+intersections <- aggregate(list(Files = rep(1L, nrow(mat))), by = mat, FUN = sum)
+intersections <- intersections[order(-intersections$Files), ]
+stopifnot(nrow(intersections) == 18, sum(intersections$Files) == 684)
+save_table(intersections, "intersections.csv")
 
-# load all the files
-all_matches <- files |>
-  purrr::map_dfr(~{
-    compound_name <- basename(.x) |>
-      str_remove(".csv$") |>
-      str_remove("_")
-    read_csv(.x) |>
-      dplyr::mutate(compound = compound_name)
-  })
-
-# formatting and filtering
-all_matches_datasets <- all_matches |> 
-  dplyr::mutate(
-    dataset        = sub("^[^:]+:([^:]+):.*$", "\\1", USI),
-    filename_level = str_remove(USI, ":scan:.*$")) |>
-  dplyr::filter(`Matching Peaks` >= 4, Cosine >= 0.7)
-
-# check all molecules have been loaded at least 1 time
-all_matches_datasets_unique <- all_matches_datasets |>
-  dplyr::distinct(compound_name, .keep_all = TRUE)
-
-# remove all non-human datasets
-df <- all_matches_datasets |>
-  dplyr::filter(!dataset %in% c(
-    "MSV000094528", "MSV000093469", "MSV000083593", "MSV000083772", "MSV000084908",
-    "MSV000085843", "MSV000087612", "MSV000087685", "MSV000092754", "MSV000094642",
-    "NORMAN-61a72f15-591b-5cf7-9a4e-7e26549f1564", "MSV000092487", "MSV000089190",
-    "MSV000096359", "MSV000097575", "MSV000097976", "NORMAN-b3198128-7d7f-5d05-86a1-60da4b920140", "ST001715", "MSV000096860", "MSV000083889"))
-
-all_compounds <- sort(unique(df$compound))
-
-# match compound names to be used in the sankey
-enalaprilat         <- "Enalaprilat"
-enalaprilat_proline <- "enalaprilat_proline"
-enalapril_proline   <- "enalapril_proline"
-
-# layer 4 final nodes
-final_nodes <- c(enalaprilat_proline, "no_proline", "no_proline_3")
-
-# prodrugs (every compound except Enalaprilat, enalaprilat_proline, enalapril_proline)
-prodrugs <- setdiff(all_compounds, c(enalaprilat, enalaprilat_proline, enalapril_proline))
-
-# check for enalaprilat and desprolyl_enalaprilat
-file_flags <- df |>
-  group_by(filename_level) |>
-  summarise(
-    has_enalaprilat = any(compound == enalaprilat),
-    has_proline     = any(compound == enalaprilat_proline),
-    .groups         = "drop")
-
-# filenames that contain Enalaprilat
-enalap_files <- file_flags |>
-  filter(has_enalaprilat) |>
-  pull(filename_level)
-
-# counts for Enalaprilat + proline vs Enalaprilat no proline
-n_enalap_and_proline <- file_flags |>
-  filter(has_enalaprilat, has_proline) |>
-  nrow()
-
-n_enalap_no_proline <- file_flags |>
-  filter(has_enalaprilat, !has_proline) |>
-  nrow()
-
-# build links (edges) for the Sankey plot
-# dataset -> prodrug
-parent_metabolite <- df |>
-  dplyr::filter(compound %in% prodrugs) |>
-  distinct(dataset, filename_level, compound) |>
-  count(dataset, compound, name = "value") |>
-  dplyr::rename(source = dataset, target = compound)
-
-# prodrug -> Enalaprilat using ALL files with Enalaprilat
-prodrug_to_enalaprilat <- df |>
-  dplyr::filter(filename_level %in% enalap_files, compound %in% prodrugs) |>
-  distinct(filename_level, compound) |>
-  count(compound, name = "value") |>
-  dplyr::rename(source = compound) |>
-  dplyr::mutate(target = enalaprilat)
-
-# which prodrugs actually co-occur with Enalaprilat
-prodrugs_with_enalaprilat <- unique(prodrug_to_enalaprilat$source)
-
-# prodrugs that do not co-occur with Enalaprilat... create dummy node no_proline_2
-prodrugs_no_enalaprilat <- setdiff(prodrugs, prodrugs_with_enalaprilat)
-
-dummy_prodrugs <- tibble(
-  source = prodrugs_no_enalaprilat,
-  target = "no_proline_2",
-  value  = 1)
-
-# no_proline_2 -> no_proline_3
-link_no_proline2_to_3 <- tibble(
-  source = "no_proline_2",
-  target = "no_proline_3",
-  value  = sum(dummy_prodrugs$value))
-
-# Enalaprilat -> enalaprilat_proline
-link_enalaprilat_to_proline <- tibble(
-  source = enalaprilat,
-  target = enalaprilat_proline,
-  value  = n_enalap_and_proline)
-
-# Enalaprilat -> no_proline
-link_enalaprilat_to_no_proline <- tibble(
-  source = enalaprilat,
-  target = "no_proline",
-  value  = n_enalap_no_proline)
-
-# enalapril (2nd layer) -> enalapril_proline (3rd layer)
-# count filenames where both enalapril and enalapril_proline appear
-enalapril_proline_files <- df |>
-  dplyr::filter(compound == enalapril_proline) |>
-  pull(filename_level) |>
-  unique()
-
-enalapril_to_enalapril_proline <- df |>
-  dplyr::filter(filename_level %in% enalapril_proline_files, compound == "enalapril") |>
-  distinct(filename_level) |>
-  summarise(value = n()) |>
-  dplyr::mutate(source = "enalapril", target = enalapril_proline)
-
-# combine all links
-links <- bind_rows(
-  parent_metabolite,
-  prodrug_to_enalaprilat,      
-  dummy_prodrugs,             
-  link_no_proline2_to_3,         
-  link_enalaprilat_to_proline,   
-  link_enalaprilat_to_no_proline,
-  enalapril_to_enalapril_proline )
-
-# Build nodes (layers) - only ones that actually appear in links
-dataset_names <- sort(unique(parent_metabolite$source))
-
-# prodrugs that actually appear in edges
-prodrugs_used <- sort(
-  unique(c(parent_metabolite$target,
-           prodrug_to_enalaprilat$source,
-           dummy_prodrugs$source,
-           enalapril_to_enalapril_proline$source)))
-
-nodes_ordered <- c(dataset_names, prodrugs_used, c(enalaprilat, enalapril_proline, "no_proline_2"), final_nodes)
-
-nodes <- data.frame(name = nodes_ordered, stringsAsFactors = FALSE)
-
-# map node names to indices for networkD3
-links <- links |>
-  dplyr::mutate(
-    IDsource = match(source, nodes$name) - 1,
-    IDtarget = match(target, nodes$name) - 1)
-
-# Generate Sankey plot
-sn <- sankeyNetwork(
-  Links       = links,
-  Nodes       = nodes,
-  Source      = "IDsource",
-  Target      = "IDtarget",
-  Value       = "value",
-  NodeID      = "name",
-  sinksRight  = TRUE,
-  iterations  = 0,
-  nodeWidth   = 35,
-  nodePadding = 10,
-  fontSize    = 14,
-  width       = 500,
-  height      = 1000)
-
-sn
-
-html_file <- "Enalaprilat_sankey.html"
-#saveWidget(sn, file = html_file, selfcontained = TRUE)
-#browseURL(html_file)
-
-
-# Calculate odds ratio and p-value and 95 CI 
-# Parent drugs 
-ace_drugs <- c("enalapril", "Enalaprilat","ramipril", "quinapril", "moexipril", "trandolapril")
-
-# drug metabolites
-despro_compounds <- c("enalapril_proline", "enalaprilat_proline")
-
-# Filter the df for these compounds
-ace_df <- df %>% dplyr::filter(compound %in% c(ace_drugs, despro_compounds))
-
-# generate a true and false based on the presense of enalapril(at), desprolyl compounds, and the other ACEs
-ace_flags <- ace_df %>%
-  group_by(filename_level) %>%
-  summarise(
-    has_enalapril_group = any(compound %in% c("enalapril", "Enalaprilat")),
-    has_other_ace       = any(compound %in% c("ramipril", "quinapril", "moexipril", "trandolapril")),
-    has_despro          = any(compound %in% despro_compounds), .groups = "drop")
-
-# Count files
-a <- sum(ace_flags$has_enalapril_group &  ace_flags$has_despro)
-b <- sum(ace_flags$has_enalapril_group & !ace_flags$has_despro)
-c <- sum(ace_flags$has_other_ace       &  ace_flags$has_despro)
-d <- sum(ace_flags$has_other_ace       & !ace_flags$has_despro)
-
-# create a matrix based on counted files
-cont_tab <- matrix(
-  c(a, b, c, d), nrow = 2, byrow = TRUE,
-  dimnames = list(
-    DrugGroup = c("Enalapril(+Enalaprilat)", "Other_ACEI"),
-    Despro    = c("Present", "Absent")))
-
-cont_tab
-
-# Fisher exact test
-fisher_res <- fisher.test(cont_tab)
-
-# odds ratio
-fisher_res$estimate
-# p value
-fisher_res$p.value
-# 95% CI
-fisher_res$conf.int
-
-
-# Build matrix
-
-# restrict df to filename and compound
-presence <- df %>%
-  distinct(filename_level, compound) %>%
-  dplyr::mutate(value = 1) %>%
-  pivot_wider(names_from = compound, values_from = value, values_fill = 0)
-
-# extract sample x compound matrix
-mat <- presence %>% select(-filename_level)
-compound_names <- colnames(mat)
-
-cooccurrence <- matrix(0, nrow = length(compound_names), ncol = length(compound_names), dimnames = list(compound_names, compound_names))
-
-for(i in seq_along(compound_names)) {
-  for(j in seq_along(compound_names)) {
-    cooccurrence[i, j] <- sum(mat[[i]] == 1 & mat[[j]] == 1)}}
-
-cooccurrence <- as.data.frame(cooccurrence)
-co_table <- as.data.frame(as.table(as.matrix(cooccurrence))) %>%
-  dplyr::rename(compound_A = Var1, compound_B = Var2, cooccurrence = Freq) %>%
-  rowwise() %>%
-  dplyr::mutate(
-    A_total = sum(mat[[compound_A]]),
-    B_total = sum(mat[[compound_B]]),
-    union_total = sum(mat[[compound_A]] | mat[[compound_B]]),
-    pct_of_union = ifelse(union_total == 0, NA, cooccurrence / union_total * 100),
-    pct_of_A = ifelse(A_total == 0, NA, cooccurrence / A_total * 100),
-    pct_of_B = ifelse(B_total == 0, NA, cooccurrence / B_total * 100)) %>%
-  ungroup()
-
-co_table
-
-# Create presence/absence table
-presence <- df %>%
-  distinct(filename_level, compound) %>%
-  dplyr::mutate(value = 1) %>%
-  pivot_wider(names_from = compound, values_from = value, values_fill = 0)
-
-# Rename columns
-presence <- presence %>%
-  dplyr::rename(
-    "desprolyl-enalaprilat" = enalaprilat_proline,
-    "desprolyl-enalapril"   = enalapril_proline,
-    "enalaprilat"           = Enalaprilat)
-
-# Define molecule list with updated names
-ace_molecules <- c("enalapril", "enalaprilat","ramipril", "quinapril", "trandolapril", "moexipril","desprolyl-enalapril", "desprolyl-enalaprilat")
-
-# Select updated columns
-plot_data <- presence %>% dplyr::select(all_of(ace_molecules))
-
-# Upset plot
-upset_plot <- ComplexUpset::upset(
-  plot_data,
-  ace_molecules,
-  base_annotations = list('Intersection size' = intersection_size()),
-  width_ratio = 0.3) +
-  theme(
-    axis.line.y = element_line(color = "black", linewidth = 0.5),
-    axis.ticks.y = element_line(color = "black", linewidth = 0.5),
-    axis.text.y  = element_text(color = "black"))
-
-upset_plot
-#ggsave("UpSet_plot_enalapril_drug.pdf", upset_plot, width = 8, height = 5, dpi = 900)
-#getwd()
+# Each positive link is a file count. Links can overlap.
+drugs <- names(mat)[c(1,5:8)]
+per_drug <- do.call(rbind, lapply(drugs, function(n) {
+  freq <- table(by_study[mat[[n]] == 1])
+  data.frame(Source = names(freq), Target = n, Files = as.integer(freq))
+}))
+other <- rbind(data.frame(Source = drugs, Target = "Enalaprilat"),
+               data.frame(Source = names(mat)[1:2], Target = names(mat)[3:4]))
+other$Files <- mapply(function(a, b) sum(mat[[a]] & mat[[b]]), other$Source, other$Target)
+links <- rbind(per_drug, other[other$Files > 0, ])
+stopifnot(nrow(links) == 106)
+save_table(links, "links.csv")
+if (requireNamespace("networkD3", quietly = TRUE) && requireNamespace("htmlwidgets", quietly = TRUE)) {
+  nodes <- data.frame(name = unique(c(sort(unique(per_drug$Source)), drugs, names(mat)[2:4])))
+  links$IDsource <- match(links$Source, nodes$name) - 1L
+  links$IDtarget <- match(links$Target, nodes$name) - 1L
+  sn <- networkD3::sankeyNetwork(Links = links, Nodes = nodes, Source = "IDsource",
+    Target = "IDtarget", Value = "Files", NodeID = "name", sinksRight = FALSE,
+    iterations = 0, nodeWidth = 35, nodePadding = 10, fontSize = 14, width = 700, height = 1200)
+  htmlwidgets::saveWidget(sn, file.path(out, "Figure_4b.html"), selfcontained = FALSE)
+} else message("Sankey plot requires networkD3 and htmlwidgets.")
+if (requireNamespace("ComplexUpset", quietly = TRUE) && requireNamespace("ggplot2", quietly = TRUE)) {
+  plot_data <- as.data.frame(lapply(mat, as.logical), check.names = FALSE)
+  p <- ComplexUpset::upset(plot_data, names(mat)[c(1,2,7,6,8,5,3,4)],
+     base_annotations = list("Intersection size" = ComplexUpset::intersection_size()),
+     width_ratio = 0.3)
+  ggplot2::ggsave(file.path(out, "Supplementary_Figure_7.pdf"), p, width = 9, height = 5)
+} else message("UpSet plot requires ComplexUpset and ggplot2.")

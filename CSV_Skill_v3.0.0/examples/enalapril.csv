@@ -1,0 +1,40 @@
+Group,Sample group,MatchedFiles,ReferenceFiles,BestCosine,ExampleUSI,SubtreeMatchedFiles,Occurrence
+3384201,human reference material,77,314,0.9900,mzspec:MSV000095787:ccms_peak/NIST_omni_1_DDA.mzML:scan:2038,77,0.2452
+Homo sapiens_feces,Homo sapiens_feces,72,12861,0.9900,mzspec:MSV000095787:ccms_peak/NIST_omni_1_DDA.mzML:scan:2038,72,0.005598
+Homo sapiens_blood serum,Homo sapiens_blood serum,57,9026,0.9800,mzspec:MSV000092757:peak/05092023-pos-pc18-peaklist/pos_inf_non_7036_Female_54_267_R_B2.mzXML:scan:1868,57,0.006315
+3385063,human_aging_poolQC,25,81,0.9500,mzspec:MSV000097935:ccms_peak/mzML/Plate4/Plate4_poolQC_8.mzML:scan:1331,25,0.3086
+3384224,Mediterranean-DASH,20,1072,0.9100,mzspec:MSV000088646:ccms_peak/Plate_05_RAW/296796_Y2.mzML:scan:1096,20,0.01866
+Homo sapiens_unknown,Homo sapiens_unknown,17,13769,0.9800,mzspec:MSV000085870:peak/peak/CS60365_pos_IDA.mzXML:scan:4071,17,0.001235
+Homo sapiens_healthy,Homo sapiens_healthy,16,14605,0.9100,mzspec:MSV000084794:peak/converted_data/20GU.mzXML:scan:1901,16,0.001096
+37,Media_control_community,7,93,0.9500,mzspec:MSV000096589:ccms_peak/raw_rerun/BHI_E7T0.mzML:scan:4998,7,0.07527
+Homo sapiens_osteoarthritis,Homo sapiens_osteoarthritis,7,1017,0.9400,mzspec:MSV000095143:peak/Samples/Plate12/Plate_12_C7_Sample_502013826.mzML:scan:1196,7,0.006883
+Homo sapiens_urine,Homo sapiens_urine,6,2979,0.9500,mzspec:MSV000096359:ccms_peak/RAW/2_3_4/P2_F3_364172975.mzML:scan:1621,6,0.002014
+Homo sapiens_Alzheimer's disease,Homo sapiens_Alzheimer's disease,5,2845,0.9400,mzspec:MSV000094395:peak/20240323_ADRC_serum_mzML/7513688089.mzML:scan:930,5,0.001757
+Homo sapiens_liver,Homo sapiens_liver,4,1356,0.9700,mzspec:ST001715:Enalapril_0_2_hilicpos_fusion.mzXML:scan:436,4,0.002950
+Homo sapiens_human immunodeficiency virus infectious disease,Homo sapiens_human immunodeficiency virus infectious disease,4,693,0.9200,mzspec:MSV000092833:peak/HNRC_mzml/P3_B8_Sample_X3168404.mzML:scan:1576,4,0.005772
+Homo sapiens_blood plasma,Homo sapiens_blood plasma,4,6970,0.8400,mzspec:MSV000086270:ccms_peak/ADNI_Go2_Plate_07_mzXML/ADNI_Go2_P07_E08.mzML:scan:1151,4,0.0005739
+3384231,antihypertensive,3,101,0.9200,mzspec:MSV000088255:ccms_peak/Urine_NGS059_FragPos.mzML:scan:1402,3,0.02970
+3384232,Trypanosoma cruzi,3,1141,0.9800,mzspec:MSV000092757:peak/05092023-pos-pc18-peaklist/pos_inf_non_7036_Female_54_267_R_B2.mzXML:scan:1868,3,0.002629
+3384929,Group_1_fast_mix_6_0,3,3,0.9600,mzspec:MSV000096589:ccms_peak/raw_rerun/group1_C7T0.mzML:scan:4976,3,1.000
+3384931,Group_1_fast_mix_6_72,3,3,0.9200,mzspec:MSV000096589:ccms_peak/raw_rerun/group1_D7T72.mzML:scan:5614,3,1.000
+3384959,Group_2_medium_fast_mix_6_0,3,3,0.9700,mzspec:MSV000096589:ccms_peak/raw_rerun/group2_E7T0.mzML:scan:5044,3,1.000
+3384961,Group_2_medium_fast_mix_6_72,3,3,0.9800,mzspec:MSV000096589:ccms_peak/raw_rerun/group2_F7T72.mzML:scan:5002,3,1.000
+3384989,Group_3_medium_slow_mix_6_0,3,3,0.9500,mzspec:MSV000096589:ccms_peak/raw_rerun/group3_D7T0.mzML:scan:4989,3,1.000
+3384991,Group_3_medium_slow_mix_6_72,3,3,0.9500,mzspec:MSV000096589:ccms_peak/raw_rerun/group3_C7T72.mzML:scan:4973,3,1.000
+3385019,Group_4_slow_mix_6_0,3,3,0.9800,mzspec:MSV000096589:ccms_peak/raw_rerun/group4_F7T0.mzML:scan:5044,3,1.000
+3385021,Group_4_slow_mix_6_72,3,3,0.9400,mzspec:MSV000096589:ccms_peak/raw_rerun/group4_G7T72.mzML:scan:4972,3,1.000
+Homo sapiens_Chagas disease,Homo sapiens_Chagas disease,3,410,0.9800,mzspec:MSV000092757:peak/05092023-pos-pc18-peaklist/pos_inf_non_7036_Female_54_267_R_B2.mzXML:scan:1868,3,0.007317
+36,QC_pool_community,2,96,0.9900,mzspec:MSV000096589:peak/mzML_rerun/pool_ID_01_rerun.mzML:scan:5386,2,0.02083
+3384229,"Addiction (opioid, methamphetamine)",2,358,0.9000,mzspec:MSV000083664:ccms_peak/mzxml/Non_Buffered/Non_Buffer_Samples/S63_BF9_01_42110.mzML:scan:848,2,0.005587
+3384320,blank,2,5668,0.9700,mzspec:MSV000095423:peak/all_files_mzML/LC2_1to100/HNRC_P3_B8_Sample_X3168404_LC2.mzML:scan:2833,2,0.0003529
+3384381,9593|Gorilla gorilla,2,6,0.9300,mzspec:MSV000086131:ccms_peak/Feces/Sample-2D5.mzML:scan:1639,2,0.3333
+3384707,human_aging_60_65,2,82,0.9400,mzspec:MSV000097935:ccms_peak/mzML/Plate7/P7_B10_01LJ05555_V5.mzML:scan:1354,2,0.02439
+animal_feces,animal_feces,2,108,0.9300,mzspec:MSV000086131:ccms_peak/Feces/Sample-2D5.mzML:scan:1639,2,0.01852
+3384235,androgen,1,238,0.9100,mzspec:MSV000095726:peak/UMB_220_Duke_MZML/P2_E7_UMB81840.mzML:scan:1636,1,0.004202
+3384706,human_aging_55_60,1,71,0.9200,mzspec:MSV000097935:ccms_peak/mzML/Plate3/P3_G4_01LJ02064_V5.mzML:scan:1409,1,0.01408
+3384708,human_aging_65_70,1,128,0.9300,mzspec:MSV000097935:ccms_peak/mzML/Plate4/P4_D10_01LJ02691_V5.mzML:scan:1420,1,0.007813
+3384711,human_aging_80_85,1,101,0.9000,mzspec:MSV000097935:ccms_peak/mzML/Plate9/P9_D3_01LJ02691_V10.mzML:scan:1403,1,0.009901
+3384712,human_aging_85_90,1,50,0.9300,mzspec:MSV000097935:ccms_peak/mzML/Plate2/P2_E6_01LJ00558_V10.mzML:scan:1406,1,0.02000
+Homo sapiens_alveolar system,Homo sapiens_alveolar system,1,947,0.8800,mzspec:MSV000085760:ccms_peak/mzXML/5056.mzML:scan:1274,1,0.001056
+Homo sapiens_chronic obstructive pulmonary disease,Homo sapiens_chronic obstructive pulmonary disease,1,350,0.8800,mzspec:MSV000085760:ccms_peak/mzXML/5056.mzML:scan:1274,1,0.002857
+Homo sapiens_unhealthy (NOS),Homo sapiens_unhealthy (NOS),1,2053,0.7800,mzspec:MSV000080673:ccms_peak/2017.AmericanGut3K.mzXMLfiles/Samples/000030954_RF4_01_5065.mzML:scan:1343,1,0.0004871

@@ -1,42 +1,27 @@
-# set working directory
-setwd("/Users/vincentlamoureux/Downloads/")
-
-# import libraries
-library(readr)
-library(dplyr)
-library(ggplot2)
-library(stringr)
-library(janitor)
-library(purrr)
-library(tibble)
-library(patchwork)
-
-
+# Figure 4e,f | ACE1 activity, time courses and concentration response.
+# Adapted from VCLamoureux/microbiomeMASST c5a3325e2f36, MIT license.
+# In 04_ACE run Rscript activity_ACE_enalaprilat.R. Requires dplyr, tibble, ggplot2.
+suppressPackageStartupMessages({
+  library(dplyr)
+  library(tibble)
+  library(ggplot2)
+})
+out <- "activity_results"
+dir.create(out, showWarnings = FALSE)
 file <- "ace_PILOT_DORRESTEON (Modified)_20251030_171226.csv"
-enc <- readr::guess_encoding(file, n_max = 2000)$encoding[1]
-raw_lines <- readr::read_lines(file, locale = readr::locale(encoding = enc))
-header_row <- which(str_detect(raw_lines, "\\bA1\\b\\s*,\\s*Time \\[ms\\]"))[1]
-
-df <- readr::read_csv(file, skip = header_row - 1, locale = readr::locale(encoding = enc), name_repair = "minimal") |> 
-  clean_names()
-
-nm <- names(df)
-time_idx <- which(str_detect(nm, "^time_ms"))
-signal_idx <- time_idx - 1
-
-pairs <- tibble(signal = nm[signal_idx], time = nm[time_idx])
-
-#create the tibble
-tidy_dat <- map2_dfr(pairs$signal, pairs$time, ~{
-  tibble(
-    well = .x,
-    time_min = as.numeric(df[[.y]]) / 60000,
-    value = as.numeric(df[[.x]]))}) |> 
-  dplyr::filter(!is.na(time_min), !is.na(value))
+plate <- read.csv(file, fileEncoding = "latin1", check.names = FALSE,
+                  nrows = 60, stringsAsFactors = FALSE)
+time_idx <- which(names(plate) == "Time [ms]")
+stopifnot(length(time_idx) == 96L, nrow(plate) == 60L)
+tidy_dat <- bind_rows(lapply(time_idx, function(i) {
+  tibble(well = tolower(names(plate)[i-1L]), time_min = plate[[i]] / 60000,
+         value = plate[[i-1L]])
+}))
+stopifnot(all(is.finite(tidy_dat$value)), all(is.finite(tidy_dat$time_min)))
 
 dose_map <- tribble(
   ~well, ~conc_nM, ~series,
-  
+
   "b3", 0.1,  "ENP",
   "b4", 0.2,  "ENP",
   "b5", 0.5,  "ENP",
@@ -45,11 +30,10 @@ dose_map <- tribble(
   "b8", 2.0,  "ENP",
   "b9", 2.5,  "ENP",
   "b10", 3.0, "ENP",
-  #"b11", 3.5, "ENP",
   "c3", 5.0,  "ENP",
   "c4", 10.0, "ENP",
   "c5", 20.0, "ENP",
-  
+
   "d3", 0.1,  "NP_ENP",
   "d4", 0.2,  "NP_ENP",
   "d5", 0.5,  "NP_ENP",
@@ -58,19 +42,18 @@ dose_map <- tribble(
   "d8", 2.0,  "NP_ENP",
   "d9", 2.5,  "NP_ENP",
   "d10", 3.0, "NP_ENP",
-  #"d11", 3.5, "NP_ENP",
   "e3", 5.0,  "NP_ENP",
   "e4", 10.0, "NP_ENP",
   "e5", 20.0, "NP_ENP",
-  
+
   "f3", NA, "EC",
   "f4", NA, "EC",
   "f5", NA, "EC",
-  
+
   "f6", 0.1, "POS_IC",
   "f7", 0.1, "POS_IC",
   "f8", 0.1, "POS_IC",
-  
+
   "g3", NA, "BC",
   "g5", NA, "BC",
   "g6", NA, "BC",
@@ -113,7 +96,7 @@ well_slopes <- tidy_dat_bc |>
   dplyr::group_modify(~slope_10_30(.x)) |>
   dplyr::ungroup()
 
-# EC normalization & % inhibition 
+# EC normalization & % inhibition
 EC_mean_slope <- well_slopes |>
   dplyr::filter(well %in% EC_wells) |>
   dplyr::summarise(m = mean(slope, na.rm = TRUE)) |> dplyr::pull(m)
@@ -132,20 +115,16 @@ results_well <- well_slopes |>
 plot_df <- results_well |>
   dplyr::filter(!is.na(series), !is.na(conc_nM), !series %in% c("POS_IC")) |>
   dplyr::mutate(conc_lab = factor(conc_nM, levels = sort(unique(conc_nM))))
-#write_csv(plot_df, "enalaprilat_enzyme_assay_results_final.csv")
 
 plot_df_enalaprilat <- ggplot(plot_df, aes(x = conc_lab, y = pct_inhibition, color = series)) +
   geom_line(aes(group = series), linewidth = 1) +
-  geom_point(size = 3.5, shape = 19, alpha = 0.9, stroke = NA) +
+  geom_point(size = 3.5, shape = 19, alpha = 0.9) +
   scale_color_manual(values = c(ENP = "#00aeef", NP_ENP = "#ec008c")) +
   scale_y_continuous(limits = c(0, 100), breaks = seq(0, 100, 20)) +
   labs(x = "Concentration (nM)", y = "% Relative Inhibition", color = "Series") +
   theme_classic(base_size = 18) +
   theme(plot.title = element_text(face = "bold", size = 16), axis.title = element_text(face = "bold"), legend.position = "right")
 
-plot_df_enalaprilat
-#ggsave("enalaprilat_enzyme_assay.pdf", plot = plot_df_enalaprilat, width = 6, height = 5, dpi = 900, bg = "transparent")
-#getwd()
 
 # choose which signal to show on traces:
 use_value <- "value"
@@ -180,7 +159,6 @@ shade_cols <- c(
   "NP_ENP_20"  = npenp_palette[4])
 
 trace_dat <- trace_dat |> dplyr::mutate(series_conc = paste(series, conc_lab, sep = "_"))
-#write_csv(trace_dat, "enalaprilat_enzyme_assay_traces.csv")
 
 p_traces <- ggplot(
   trace_dat, aes(x = time_min,
@@ -197,8 +175,6 @@ p_traces <- ggplot(
   theme_classic(base_size = 18) +
   theme(plot.margin = margin(10, 60, 10, 10), plot.title = element_text(face = "bold"), axis.title = element_text(face = "bold"), legend.position = "none")
 
-p_traces
-#ggsave("enalaprilat_gradient_traces.pdf",plot = p_traces, width = 5, height = 5, dpi = 900, bg = "transparent")
 
 # add a single value
 v30 <- trace_dat |>
@@ -206,7 +182,7 @@ v30 <- trace_dat |>
   dplyr::summarise( y30 = approx(x = time_min, y = value, xout = 30, rule = 2, ties = mean)$y, .groups = "drop") |>
   dplyr::mutate(series_conc = paste(series, conc_lab, sep = "_"), lbl30 = sprintf("%.3f", y30))
 
-ggplot(v30, aes(x = conc_lab, y = y30, color = series)) +
+p30 <- ggplot(v30, aes(x = conc_lab, y = y30, color = series)) +
   geom_point(position = position_dodge(width = 0.35), size = 3.5, shape = 19) +
   scale_color_manual(values = c(ENP = "#00aeef", NP_ENP = "#ec008c")) +
   scale_y_continuous(limits = c(0.7, 1.0), breaks = seq(0.7, 1.0, by = 0.1)) +
@@ -218,7 +194,6 @@ ggplot(v30, aes(x = conc_lab, y = y30, color = series)) +
   theme(
     axis.title = element_text(face = "bold"),
     axis.text = element_text(color = "black"))
-#ggsave("enalaprilat_30min_values.pdf", width = 4, height = 5, dpi = 900, bg = "transparent") 
 
 
 
@@ -231,3 +206,14 @@ ggplot(v30, aes(x = conc_lab, y = y30, color = series)) +
 
 
 
+# Files are written separately from the input tables.
+stopifnot(nrow(trace_dat) == 480, nrow(plot_df) == 22,
+          nrow(v30) == 8, is.finite(EC_mean_slope), EC_mean_slope != 0)
+write.csv(plot_df, file.path(out, "inhibition.csv"), row.names = FALSE)
+write.csv(trace_dat, file.path(out, "raw_traces.csv"), row.names = FALSE)
+write.csv(results_well, file.path(out, "well_slopes.csv"), row.names = FALSE)
+write.csv(v30, file.path(out, "values_30min.csv"), row.names = FALSE)
+ggsave(file.path(out, "Figure_4e_traces.pdf"), p_traces, width = 8, height = 5)
+ggsave(file.path(out, "Figure_4e_30min.pdf"), p30, width = 6, height = 5)
+ggsave(file.path(out, "Figure_4f.pdf"), plot_df_enalaprilat, width = 9, height = 5)
+message("Enzyme control slope (OD/min): ", EC_mean_slope)
