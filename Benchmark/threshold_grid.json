@@ -1,0 +1,850 @@
+{
+ "nacyl_lipids": {
+  "0.70_4": {
+   "structures_queried": 851,
+   "structures_matched": 659,
+   "pct_any": 77.43830787309048,
+   "pct_standardized": 74.93128688482793,
+   "spectra_matched": 2698
+  },
+  "0.75_4": {
+   "structures_queried": 851,
+   "structures_matched": 643,
+   "pct_any": 75.55816686251468,
+   "pct_standardized": 72.96410176830445,
+   "spectra_matched": 2671
+  },
+  "0.80_4": {
+   "structures_queried": 851,
+   "structures_matched": 623,
+   "pct_any": 73.20799059929494,
+   "pct_standardized": 70.24754793566032,
+   "spectra_matched": 2624
+  },
+  "0.85_4": {
+   "structures_queried": 851,
+   "structures_matched": 593,
+   "pct_any": 69.68272620446534,
+   "pct_standardized": 65.95263563941364,
+   "spectra_matched": 2529
+  },
+  "0.90_4": {
+   "structures_queried": 851,
+   "structures_matched": 558,
+   "pct_any": 65.56991774383079,
+   "pct_standardized": 60.79443022738164,
+   "spectra_matched": 2367
+  },
+  "0.95_4": {
+   "structures_queried": 851,
+   "structures_matched": 504,
+   "pct_any": 59.22444183313748,
+   "pct_standardized": 53.59803645331934,
+   "spectra_matched": 2045
+  },
+  "0.70_5": {
+   "structures_queried": 851,
+   "structures_matched": 606,
+   "pct_any": 71.21034077555817,
+   "pct_standardized": 66.80297803713253,
+   "spectra_matched": 2416
+  },
+  "0.75_5": {
+   "structures_queried": 851,
+   "structures_matched": 592,
+   "pct_any": 69.56521739130434,
+   "pct_standardized": 64.98870707763751,
+   "spectra_matched": 2390
+  },
+  "0.80_5": {
+   "structures_queried": 851,
+   "structures_matched": 581,
+   "pct_any": 68.2726204465335,
+   "pct_standardized": 63.192969171165736,
+   "spectra_matched": 2351
+  },
+  "0.85_5": {
+   "structures_queried": 851,
+   "structures_matched": 560,
+   "pct_any": 65.80493537015276,
+   "pct_standardized": 60.37218902680057,
+   "spectra_matched": 2292
+  },
+  "0.90_5": {
+   "structures_queried": 851,
+   "structures_matched": 529,
+   "pct_any": 62.16216216216216,
+   "pct_standardized": 56.11221223669353,
+   "spectra_matched": 2160
+  },
+  "0.95_5": {
+   "structures_queried": 851,
+   "structures_matched": 481,
+   "pct_any": 56.52173913043478,
+   "pct_standardized": 50.21246544428899,
+   "spectra_matched": 1910
+  },
+  "0.70_6": {
+   "structures_queried": 851,
+   "structures_matched": 505,
+   "pct_any": 59.34195064629847,
+   "pct_standardized": 52.92860176736779,
+   "spectra_matched": 1845
+  },
+  "0.75_6": {
+   "structures_queried": 851,
+   "structures_matched": 494,
+   "pct_any": 58.049353701527615,
+   "pct_standardized": 51.482124233933725,
+   "spectra_matched": 1827
+  },
+  "0.80_6": {
+   "structures_queried": 851,
+   "structures_matched": 484,
+   "pct_any": 56.874265569917746,
+   "pct_standardized": 50.06841727446896,
+   "spectra_matched": 1803
+  },
+  "0.85_6": {
+   "structures_queried": 851,
+   "structures_matched": 470,
+   "pct_any": 55.229142185663925,
+   "pct_standardized": 48.32630310902553,
+   "spectra_matched": 1770
+  },
+  "0.90_6": {
+   "structures_queried": 851,
+   "structures_matched": 451,
+   "pct_any": 52.99647473560517,
+   "pct_standardized": 45.86397752433129,
+   "spectra_matched": 1696
+  },
+  "0.95_6": {
+   "structures_queried": 851,
+   "structures_matched": 421,
+   "pct_any": 49.471210340775556,
+   "pct_standardized": 42.09607425013951,
+   "spectra_matched": 1523
+  },
+  "0.70_7": {
+   "structures_queried": 851,
+   "structures_matched": 382,
+   "pct_any": 44.888366627497064,
+   "pct_standardized": 37.946033194252855,
+   "spectra_matched": 1179
+  },
+  "0.75_7": {
+   "structures_queried": 851,
+   "structures_matched": 377,
+   "pct_any": 44.30082256169213,
+   "pct_standardized": 37.39790108657444,
+   "spectra_matched": 1169
+  },
+  "0.80_7": {
+   "structures_queried": 851,
+   "structures_matched": 370,
+   "pct_any": 43.47826086956522,
+   "pct_standardized": 36.415089905831536,
+   "spectra_matched": 1152
+  },
+  "0.85_7": {
+   "structures_queried": 851,
+   "structures_matched": 366,
+   "pct_any": 43.008225616921266,
+   "pct_standardized": 35.92890753118035,
+   "spectra_matched": 1143
+  },
+  "0.90_7": {
+   "structures_queried": 851,
+   "structures_matched": 357,
+   "pct_any": 41.950646298472385,
+   "pct_standardized": 34.7818896585884,
+   "spectra_matched": 1105
+  },
+  "0.95_7": {
+   "structures_queried": 851,
+   "structures_matched": 336,
+   "pct_any": 39.48296122209166,
+   "pct_standardized": 32.088124288236834,
+   "spectra_matched": 1002
+  },
+  "0.70_8": {
+   "structures_queried": 851,
+   "structures_matched": 258,
+   "pct_any": 30.317273795534664,
+   "pct_standardized": 24.521181973826323,
+   "spectra_matched": 586
+  },
+  "0.75_8": {
+   "structures_queried": 851,
+   "structures_matched": 258,
+   "pct_any": 30.317273795534664,
+   "pct_standardized": 24.504395000517604,
+   "spectra_matched": 585
+  },
+  "0.80_8": {
+   "structures_queried": 851,
+   "structures_matched": 254,
+   "pct_any": 29.847238542890718,
+   "pct_standardized": 24.02215690958387,
+   "spectra_matched": 576
+  },
+  "0.85_8": {
+   "structures_queried": 851,
+   "structures_matched": 250,
+   "pct_any": 29.37720329024677,
+   "pct_standardized": 23.542329255843175,
+   "spectra_matched": 571
+  },
+  "0.90_8": {
+   "structures_queried": 851,
+   "structures_matched": 243,
+   "pct_any": 28.554641598119858,
+   "pct_standardized": 22.66514075503513,
+   "spectra_matched": 559
+  },
+  "0.95_8": {
+   "structures_queried": 851,
+   "structures_matched": 233,
+   "pct_any": 27.37955346650999,
+   "pct_standardized": 21.633158451239076,
+   "spectra_matched": 534
+  }
+ },
+ "bilelib19": {
+  "0.70_4": {
+   "structures_queried": 456,
+   "structures_matched": 423,
+   "pct_any": 92.76315789473684,
+   "pct_standardized": 65.51026434963795,
+   "spectra_matched": 2985
+  },
+  "0.75_4": {
+   "structures_queried": 456,
+   "structures_matched": 417,
+   "pct_any": 91.44736842105263,
+   "pct_standardized": 62.17303510210216,
+   "spectra_matched": 2805
+  },
+  "0.80_4": {
+   "structures_queried": 456,
+   "structures_matched": 414,
+   "pct_any": 90.78947368421052,
+   "pct_standardized": 57.59850290965982,
+   "spectra_matched": 2517
+  },
+  "0.85_4": {
+   "structures_queried": 456,
+   "structures_matched": 402,
+   "pct_any": 88.15789473684211,
+   "pct_standardized": 50.810900042858016,
+   "spectra_matched": 2134
+  },
+  "0.90_4": {
+   "structures_queried": 456,
+   "structures_matched": 366,
+   "pct_any": 80.26315789473684,
+   "pct_standardized": 41.31504998277911,
+   "spectra_matched": 1665
+  },
+  "0.95_4": {
+   "structures_queried": 456,
+   "structures_matched": 318,
+   "pct_any": 69.73684210526316,
+   "pct_standardized": 28.612022669281387,
+   "spectra_matched": 1072
+  },
+  "0.70_5": {
+   "structures_queried": 456,
+   "structures_matched": 420,
+   "pct_any": 92.10526315789474,
+   "pct_standardized": 62.816407847015846,
+   "spectra_matched": 2850
+  },
+  "0.75_5": {
+   "structures_queried": 456,
+   "structures_matched": 413,
+   "pct_any": 90.5701754385965,
+   "pct_standardized": 59.682886636163545,
+   "spectra_matched": 2674
+  },
+  "0.80_5": {
+   "structures_queried": 456,
+   "structures_matched": 410,
+   "pct_any": 89.91228070175438,
+   "pct_standardized": 55.453682306258486,
+   "spectra_matched": 2405
+  },
+  "0.85_5": {
+   "structures_queried": 456,
+   "structures_matched": 400,
+   "pct_any": 87.71929824561404,
+   "pct_standardized": 49.18461918985067,
+   "spectra_matched": 2053
+  },
+  "0.90_5": {
+   "structures_queried": 456,
+   "structures_matched": 363,
+   "pct_any": 79.60526315789474,
+   "pct_standardized": 39.79501931914624,
+   "spectra_matched": 1607
+  },
+  "0.95_5": {
+   "structures_queried": 456,
+   "structures_matched": 311,
+   "pct_any": 68.20175438596492,
+   "pct_standardized": 27.15720447484115,
+   "spectra_matched": 1027
+  },
+  "0.70_6": {
+   "structures_queried": 456,
+   "structures_matched": 416,
+   "pct_any": 91.2280701754386,
+   "pct_standardized": 59.88239477384693,
+   "spectra_matched": 2691
+  },
+  "0.75_6": {
+   "structures_queried": 456,
+   "structures_matched": 411,
+   "pct_any": 90.13157894736842,
+   "pct_standardized": 57.10230500925421,
+   "spectra_matched": 2544
+  },
+  "0.80_6": {
+   "structures_queried": 456,
+   "structures_matched": 407,
+   "pct_any": 89.25438596491227,
+   "pct_standardized": 53.21934045487544,
+   "spectra_matched": 2296
+  },
+  "0.85_6": {
+   "structures_queried": 456,
+   "structures_matched": 395,
+   "pct_any": 86.62280701754386,
+   "pct_standardized": 47.12693169425979,
+   "spectra_matched": 1965
+  },
+  "0.90_6": {
+   "structures_queried": 456,
+   "structures_matched": 358,
+   "pct_any": 78.50877192982456,
+   "pct_standardized": 38.41943763439267,
+   "spectra_matched": 1554
+  },
+  "0.95_6": {
+   "structures_queried": 456,
+   "structures_matched": 303,
+   "pct_any": 66.44736842105263,
+   "pct_standardized": 26.01480486312887,
+   "spectra_matched": 985
+  },
+  "0.70_7": {
+   "structures_queried": 456,
+   "structures_matched": 415,
+   "pct_any": 91.00877192982456,
+   "pct_standardized": 56.83719842485825,
+   "spectra_matched": 2540
+  },
+  "0.75_7": {
+   "structures_queried": 456,
+   "structures_matched": 410,
+   "pct_any": 89.91228070175438,
+   "pct_standardized": 54.35953443453437,
+   "spectra_matched": 2413
+  },
+  "0.80_7": {
+   "structures_queried": 456,
+   "structures_matched": 406,
+   "pct_any": 89.03508771929825,
+   "pct_standardized": 50.99346475273114,
+   "spectra_matched": 2201
+  },
+  "0.85_7": {
+   "structures_queried": 456,
+   "structures_matched": 392,
+   "pct_any": 85.96491228070175,
+   "pct_standardized": 45.0792075796685,
+   "spectra_matched": 1887
+  },
+  "0.90_7": {
+   "structures_queried": 456,
+   "structures_matched": 351,
+   "pct_any": 76.97368421052632,
+   "pct_standardized": 36.56392515562677,
+   "spectra_matched": 1490
+  },
+  "0.95_7": {
+   "structures_queried": 456,
+   "structures_matched": 295,
+   "pct_any": 64.69298245614036,
+   "pct_standardized": 25.01470915720018,
+   "spectra_matched": 948
+  },
+  "0.70_8": {
+   "structures_queried": 456,
+   "structures_matched": 408,
+   "pct_any": 89.47368421052632,
+   "pct_standardized": 53.001822448147834,
+   "spectra_matched": 2372
+  },
+  "0.75_8": {
+   "structures_queried": 456,
+   "structures_matched": 407,
+   "pct_any": 89.25438596491227,
+   "pct_standardized": 51.24069126875135,
+   "spectra_matched": 2278
+  },
+  "0.80_8": {
+   "structures_queried": 456,
+   "structures_matched": 401,
+   "pct_any": 87.93859649122807,
+   "pct_standardized": 47.98543610740951,
+   "spectra_matched": 2074
+  },
+  "0.85_8": {
+   "structures_queried": 456,
+   "structures_matched": 387,
+   "pct_any": 84.86842105263158,
+   "pct_standardized": 42.49954208557033,
+   "spectra_matched": 1784
+  },
+  "0.90_8": {
+   "structures_queried": 456,
+   "structures_matched": 343,
+   "pct_any": 75.21929824561404,
+   "pct_standardized": 34.16247182419477,
+   "spectra_matched": 1397
+  },
+  "0.95_8": {
+   "structures_queried": 456,
+   "structures_matched": 287,
+   "pct_any": 62.93859649122807,
+   "pct_standardized": 23.387407041930615,
+   "spectra_matched": 893
+  }
+ },
+ "carnitine_synthetic": {
+  "0.70_4": {
+   "structures_queried": 848,
+   "structures_matched": 211,
+   "pct_any": 24.882075471698112,
+   "pct_standardized": 19.08930915210361,
+   "spectra_matched": 465
+  },
+  "0.75_4": {
+   "structures_queried": 848,
+   "structures_matched": 191,
+   "pct_any": 22.52358490566038,
+   "pct_standardized": 16.73857437307618,
+   "spectra_matched": 425
+  },
+  "0.80_4": {
+   "structures_queried": 848,
+   "structures_matched": 168,
+   "pct_any": 19.81132075471698,
+   "pct_standardized": 14.650134207282136,
+   "spectra_matched": 383
+  },
+  "0.85_4": {
+   "structures_queried": 848,
+   "structures_matched": 145,
+   "pct_any": 17.099056603773583,
+   "pct_standardized": 12.144508959157438,
+   "spectra_matched": 340
+  },
+  "0.90_4": {
+   "structures_queried": 848,
+   "structures_matched": 119,
+   "pct_any": 14.033018867924529,
+   "pct_standardized": 9.3896326558498,
+   "spectra_matched": 293
+  },
+  "0.95_4": {
+   "structures_queried": 848,
+   "structures_matched": 78,
+   "pct_any": 9.19811320754717,
+   "pct_standardized": 5.85499888103321,
+   "spectra_matched": 228
+  },
+  "0.70_5": {
+   "structures_queried": 848,
+   "structures_matched": 165,
+   "pct_any": 19.45754716981132,
+   "pct_standardized": 14.182056927641609,
+   "spectra_matched": 339
+  },
+  "0.75_5": {
+   "structures_queried": 848,
+   "structures_matched": 155,
+   "pct_any": 18.278301886792452,
+   "pct_standardized": 12.816097808144756,
+   "spectra_matched": 322
+  },
+  "0.80_5": {
+   "structures_queried": 848,
+   "structures_matched": 139,
+   "pct_any": 16.391509433962263,
+   "pct_standardized": 11.49534309116362,
+   "spectra_matched": 295
+  },
+  "0.85_5": {
+   "structures_queried": 848,
+   "structures_matched": 121,
+   "pct_any": 14.268867924528301,
+   "pct_standardized": 9.792316361603875,
+   "spectra_matched": 268
+  },
+  "0.90_5": {
+   "structures_queried": 848,
+   "structures_matched": 101,
+   "pct_any": 11.910377358490566,
+   "pct_standardized": 7.629752206591514,
+   "spectra_matched": 235
+  },
+  "0.95_5": {
+   "structures_queried": 848,
+   "structures_matched": 74,
+   "pct_any": 8.726415094339623,
+   "pct_standardized": 5.397720180772246,
+   "spectra_matched": 195
+  },
+  "0.70_6": {
+   "structures_queried": 848,
+   "structures_matched": 113,
+   "pct_any": 13.325471698113208,
+   "pct_standardized": 9.46410460387476,
+   "spectra_matched": 182
+  },
+  "0.75_6": {
+   "structures_queried": 848,
+   "structures_matched": 109,
+   "pct_any": 12.85377358490566,
+   "pct_standardized": 8.992406490667213,
+   "spectra_matched": 177
+  },
+  "0.80_6": {
+   "structures_queried": 848,
+   "structures_matched": 100,
+   "pct_any": 11.79245283018868,
+   "pct_standardized": 8.245551144755265,
+   "spectra_matched": 162
+  },
+  "0.85_6": {
+   "structures_queried": 848,
+   "structures_matched": 94,
+   "pct_any": 11.084905660377359,
+   "pct_standardized": 7.552744540981679,
+   "spectra_matched": 153
+  },
+  "0.90_6": {
+   "structures_queried": 848,
+   "structures_matched": 85,
+   "pct_any": 10.023584905660377,
+   "pct_standardized": 6.439989460542538,
+   "spectra_matched": 134
+  },
+  "0.95_6": {
+   "structures_queried": 848,
+   "structures_matched": 65,
+   "pct_any": 7.665094339622642,
+   "pct_standardized": 4.606004439026483,
+   "spectra_matched": 108
+  },
+  "0.70_7": {
+   "structures_queried": 848,
+   "structures_matched": 73,
+   "pct_any": 8.608490566037736,
+   "pct_standardized": 5.861972147349506,
+   "spectra_matched": 110
+  },
+  "0.75_7": {
+   "structures_queried": 848,
+   "structures_matched": 73,
+   "pct_any": 8.608490566037736,
+   "pct_standardized": 5.861972147349506,
+   "spectra_matched": 110
+  },
+  "0.80_7": {
+   "structures_queried": 848,
+   "structures_matched": 64,
+   "pct_any": 7.547169811320755,
+   "pct_standardized": 5.1740790655885,
+   "spectra_matched": 100
+  },
+  "0.85_7": {
+   "structures_queried": 848,
+   "structures_matched": 62,
+   "pct_any": 7.311320754716981,
+   "pct_standardized": 4.982451707097933,
+   "spectra_matched": 97
+  },
+  "0.90_7": {
+   "structures_queried": 848,
+   "structures_matched": 54,
+   "pct_any": 6.367924528301887,
+   "pct_standardized": 3.985708670260556,
+   "spectra_matched": 85
+  },
+  "0.95_7": {
+   "structures_queried": 848,
+   "structures_matched": 44,
+   "pct_any": 5.188679245283019,
+   "pct_standardized": 3.0373989218328843,
+   "spectra_matched": 70
+  },
+  "0.70_8": {
+   "structures_queried": 848,
+   "structures_matched": 55,
+   "pct_any": 6.485849056603773,
+   "pct_standardized": 4.026982255166216,
+   "spectra_matched": 76
+  },
+  "0.75_8": {
+   "structures_queried": 848,
+   "structures_matched": 55,
+   "pct_any": 6.485849056603773,
+   "pct_standardized": 4.026982255166216,
+   "spectra_matched": 76
+  },
+  "0.80_8": {
+   "structures_queried": 848,
+   "structures_matched": 51,
+   "pct_any": 6.014150943396227,
+   "pct_standardized": 3.7911331985624432,
+   "spectra_matched": 72
+  },
+  "0.85_8": {
+   "structures_queried": 848,
+   "structures_matched": 51,
+   "pct_any": 6.014150943396227,
+   "pct_standardized": 3.7911331985624432,
+   "spectra_matched": 72
+  },
+  "0.90_8": {
+   "structures_queried": 848,
+   "structures_matched": 44,
+   "pct_any": 5.188679245283019,
+   "pct_standardized": 3.0049696765498646,
+   "spectra_matched": 64
+  },
+  "0.95_8": {
+   "structures_queried": 848,
+   "structures_matched": 34,
+   "pct_any": 4.009433962264151,
+   "pct_standardized": 2.1156221922731357,
+   "spectra_matched": 50
+  }
+ },
+ "enveda": {
+  "0.70_4": {
+   "structures_queried": 185015,
+   "structures_matched": 5174,
+   "pct_any": 2.7965300110801827,
+   "pct_standardized": 0.675466475917279,
+   "spectra_matched": 7747
+  },
+  "0.75_4": {
+   "structures_queried": 185015,
+   "structures_matched": 3490,
+   "pct_any": 1.8863335405237414,
+   "pct_standardized": 0.4400773965907973,
+   "spectra_matched": 5190
+  },
+  "0.80_4": {
+   "structures_queried": 185015,
+   "structures_matched": 2141,
+   "pct_any": 1.1572034699889198,
+   "pct_standardized": 0.26013654544802867,
+   "spectra_matched": 3224
+  },
+  "0.85_4": {
+   "structures_queried": 185015,
+   "structures_matched": 1328,
+   "pct_any": 0.7177796394886901,
+   "pct_standardized": 0.15437562336443575,
+   "spectra_matched": 1993
+  },
+  "0.90_4": {
+   "structures_queried": 185015,
+   "structures_matched": 724,
+   "pct_any": 0.3913196227332919,
+   "pct_standardized": 0.08200192037217127,
+   "spectra_matched": 1101
+  },
+  "0.95_4": {
+   "structures_queried": 185015,
+   "structures_matched": 306,
+   "pct_any": 0.1653919952436289,
+   "pct_standardized": 0.03142242366089086,
+   "spectra_matched": 453
+  },
+  "0.70_5": {
+   "structures_queried": 185015,
+   "structures_matched": 1225,
+   "pct_any": 0.662108477690998,
+   "pct_standardized": 0.14769770107101948,
+   "spectra_matched": 1566
+  },
+  "0.75_5": {
+   "structures_queried": 185015,
+   "structures_matched": 773,
+   "pct_any": 0.4178039618409318,
+   "pct_standardized": 0.09207192161507058,
+   "spectra_matched": 993
+  },
+  "0.80_5": {
+   "structures_queried": 185015,
+   "structures_matched": 437,
+   "pct_any": 0.2361970651028295,
+   "pct_standardized": 0.05053797758880499,
+   "spectra_matched": 559
+  },
+  "0.85_5": {
+   "structures_queried": 185015,
+   "structures_matched": 227,
+   "pct_any": 0.12269275464151555,
+   "pct_standardized": 0.025961790174469295,
+   "spectra_matched": 289
+  },
+  "0.90_5": {
+   "structures_queried": 185015,
+   "structures_matched": 98,
+   "pct_any": 0.05296867821527984,
+   "pct_standardized": 0.01070997033486561,
+   "spectra_matched": 125
+  },
+  "0.95_5": {
+   "structures_queried": 185015,
+   "structures_matched": 35,
+   "pct_any": 0.01891738507688566,
+   "pct_standardized": 0.0033287329317380934,
+   "spectra_matched": 42
+  },
+  "0.70_6": {
+   "structures_queried": 185015,
+   "structures_matched": 201,
+   "pct_any": 0.10863984001297192,
+   "pct_standardized": 0.022343982083335497,
+   "spectra_matched": 239
+  },
+  "0.75_6": {
+   "structures_queried": 185015,
+   "structures_matched": 143,
+   "pct_any": 0.07729103045698997,
+   "pct_standardized": 0.016401178018439568,
+   "spectra_matched": 170
+  },
+  "0.80_6": {
+   "structures_queried": 185015,
+   "structures_matched": 82,
+   "pct_any": 0.044320730751560684,
+   "pct_standardized": 0.009388812384515435,
+   "spectra_matched": 97
+  },
+  "0.85_6": {
+   "structures_queried": 185015,
+   "structures_matched": 43,
+   "pct_any": 0.023241358808745238,
+   "pct_standardized": 0.005414414158299788,
+   "spectra_matched": 53
+  },
+  "0.90_6": {
+   "structures_queried": 185015,
+   "structures_matched": 12,
+   "pct_any": 0.006485960597789368,
+   "pct_standardized": 0.002198897410096502,
+   "spectra_matched": 18
+  },
+  "0.95_6": {
+   "structures_queried": 185015,
+   "structures_matched": 4,
+   "pct_any": 0.0021619868659297895,
+   "pct_standardized": 0.0005716162244011336,
+   "spectra_matched": 6
+  },
+  "0.70_7": {
+   "structures_queried": 185015,
+   "structures_matched": 41,
+   "pct_any": 0.022160365375780342,
+   "pct_standardized": 0.004727064951911585,
+   "spectra_matched": 47
+  },
+  "0.75_7": {
+   "structures_queried": 185015,
+   "structures_matched": 26,
+   "pct_any": 0.014052914628543632,
+   "pct_standardized": 0.0029485148799798955,
+   "spectra_matched": 29
+  },
+  "0.80_7": {
+   "structures_queried": 185015,
+   "structures_matched": 20,
+   "pct_any": 0.010809934329648947,
+   "pct_standardized": 0.001989133208223552,
+   "spectra_matched": 22
+  },
+  "0.85_7": {
+   "structures_queried": 185015,
+   "structures_matched": 14,
+   "pct_any": 0.007566954030754264,
+   "pct_standardized": 0.0013182309347485146,
+   "spectra_matched": 15
+  },
+  "0.90_7": {
+   "structures_queried": 185015,
+   "structures_matched": 6,
+   "pct_any": 0.003242980298894684,
+   "pct_standardized": 0.0005237670562103716,
+   "spectra_matched": 6
+  },
+  "0.95_7": {
+   "structures_queried": 185015,
+   "structures_matched": 1,
+   "pct_any": 0.0005404967164824474,
+   "pct_standardized": 5.4049671648244736e-05,
+   "spectra_matched": 1
+  },
+  "0.70_8": {
+   "structures_queried": 185015,
+   "structures_matched": 18,
+   "pct_any": 0.009728940896684052,
+   "pct_standardized": 0.0021594130720417777,
+   "spectra_matched": 22
+  },
+  "0.75_8": {
+   "structures_queried": 185015,
+   "structures_matched": 14,
+   "pct_any": 0.007566954030754264,
+   "pct_standardized": 0.0014072218082703718,
+   "spectra_matched": 16
+  },
+  "0.80_8": {
+   "structures_queried": 185015,
+   "structures_matched": 11,
+   "pct_any": 0.005945463881306921,
+   "pct_standardized": 0.0011549900072452296,
+   "spectra_matched": 13
+  },
+  "0.85_8": {
+   "structures_queried": 185015,
+   "structures_matched": 7,
+   "pct_any": 0.003783477015377132,
+   "pct_standardized": 0.0007903692064435788,
+   "spectra_matched": 8
+  },
+  "0.90_8": {
+   "structures_queried": 185015,
+   "structures_matched": 3,
+   "pct_any": 0.001621490149447342,
+   "pct_standardized": 0.0003152897512814276,
+   "spectra_matched": 3
+  },
+  "0.95_8": {
+   "structures_queried": 185015,
+   "structures_matched": 0,
+   "pct_any": 0.0,
+   "pct_standardized": 0.0,
+   "spectra_matched": 0
+  }
+ }
+}

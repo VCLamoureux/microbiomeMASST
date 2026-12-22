@@ -1,0 +1,25 @@
+Group,Sample group,MatchedFiles,ReferenceFiles,BestCosine,ExampleUSI,SubtreeMatchedFiles,Occurrence
+Mus musculus_feces,Mus musculus_feces,61,7382,1.0000,mzspec:MSV000081151:ccms_peak/mzXML_Files/Plate_1/NCD_C1_WT6.mzXML:scan:1625,61,0.008263
+3385059,mice sleep disruption (group not specified),36,445,0.8600,mzspec:MSV000080574:ccms_peak/mzXML_Files/M7.mzXML:scan:1534,36,0.08090
+3384267,antidepressant,7,262,0.8200,mzspec:MSV000085446:ccms_peak/1w24.mzML:scan:1529,7,0.02672
+3384248,normal chow diet,5,536,1.0000,mzspec:MSV000081151:ccms_peak/mzXML_Files/Plate_1/NCD_C1_WT6.mzXML:scan:1625,5,0.009328
+3384265,ampicillin,5,320,0.9000,mzspec:MSV000092652:peak/Hypo_2_Mouse_mzML/ME_C3_2_B21.mzML:scan:1276,5,0.01563
+3384284,inulin,5,96,0.8400,mzspec:MSV000084753:ccms_peak/raw/F14_6.mzML:scan:2716,5,0.05208
+3384209,genetics,3,2894,1.0000,mzspec:MSV000081151:ccms_peak/mzXML_Files/Plate_1/NCD_C1_WT6.mzXML:scan:1625,9,0.003110
+3384279,"Hepatocellular carcinoma (Fxr-/-, Shp-/-)",3,15,0.8400,mzspec:MSV000089715:ccms_peak/4_1x.mzML:scan:1565,3,0.2000
+Mus musculus_Alzheimer's disease,Mus musculus_Alzheimer's disease,3,614,0.7600,mzspec:MSV000090950:peak/Data_mzML/P1_F7_322_12.mzML:scan:2524,3,0.004886
+428126,G000154805 | Thomasclavelia spiroformis DSM 1552,2,2,0.8900,mzspec:MSV000095648:peak/mzml_2/Clostridium_spiroforme_DSM_1552_2.mzML:scan:2638,2,1.000
+3384239,high-fat,2,776,0.7900,mzspec:MSV000097414:peak/Zarrinpar_Wuling_BSH_mice/P1_E2_Dut-2B.mzML:scan:1510,2,0.002577
+3384287,Lymphocytic choriomeningitis virus (LCMV),2,524,0.8900,mzspec:MSV000081343:ccms_peak/mzXML/Stool/EZ465.mzXML:scan:1607,2,0.003817
+3385060,"cardiovascular disease, atherosclerosis and fat metabolism (ApoE), hypoxia, hypercapnia",2,308,0.7500,mzspec:MSV000082973:ccms_peak/haddad_IH_IC_july2018/mzxml_files_fecal/A35_140_16.mzML:scan:1284,2,0.006494
+3384223,Beef,1,187,0.7100,mzspec:MSV000093005:raw/2023Sep_Med_Stool_untBAs/positive/Sep2023_conjBA_StdMix_pos_006_B5A.mzML:scan:1809,1,0.005348
+3384241,glycine,1,657,0.7900,mzspec:MSV000093184:peak/mzML/15108_2874_WT_VEHcontrol_male_4mo_fecal.mzML:scan:1307,1,0.001522
+3384266,Dapensutrile,1,657,0.7900,mzspec:MSV000093184:peak/mzML/15108_2874_WT_VEHcontrol_male_4mo_fecal.mzML:scan:1307,1,0.001522
+3384271,Salmonella,1,658,0.7500,mzspec:MSV000102205:peak/mzML_2/sample_98.mzML:scan:6970,1,0.001520
+3384274,"cardiovascular disease, atherosclerosis and fat metabolism (ApoE)",1,177,0.9400,mzspec:MSV000082972:ccms_peak/haddad_ApoE_fecal_jan2018/A17_95_20.mzML:scan:1269,1,0.005650
+3384276,cystinosis (ctns),1,657,0.7900,mzspec:MSV000093184:peak/mzML/15108_2874_WT_VEHcontrol_male_4mo_fecal.mzML:scan:1307,1,0.001522
+3384280,Formyl peptide receptor 1 (Fpr1),1,53,0.7400,mzspec:MSV000081151:ccms_peak/mzXML_Files/Plate_1/NCD_C1_KO4.mzXML:scan:1643,1,0.01887
+3385061,10090|Mus musculus_feces_light,1,40,0.7700,mzspec:MSV000097414:peak/Zarrinpar_Wuling_BSH_mice/P1_A5_Lut-2R.mzML:scan:1486,1,0.02500
+3385062,10090|Mus musculus_feces_dark,1,40,0.7900,mzspec:MSV000097414:peak/Zarrinpar_Wuling_BSH_mice/P1_E2_Dut-2B.mzML:scan:1510,1,0.02500
+Mus musculus_unhealthy (NOS),Mus musculus_unhealthy (NOS),1,369,0.7700,mzspec:MSV000082650:ccms_peak/raw_files/samples/M056_neg1.mzML:scan:1565,1,0.002710
+Homo sapiens_feces,Homo sapiens_feces,1,12861,0.7100,mzspec:MSV000093005:raw/2023Sep_Med_Stool_untBAs/positive/Sep2023_conjBA_StdMix_pos_006_B5A.mzML:scan:1809,1,0.00007775

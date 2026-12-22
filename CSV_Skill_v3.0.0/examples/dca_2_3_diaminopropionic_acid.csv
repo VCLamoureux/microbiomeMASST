@@ -1,0 +1,101 @@
+Group,Sample group,MatchedFiles,ReferenceFiles,BestCosine,ExampleUSI,SubtreeMatchedFiles,Occurrence
+Homo sapiens_feces,Homo sapiens_feces,107,12861,0.9200,mzspec:MSV000082433:ccms_peak/raw/20161102_Amerindian_Plate3/M-448.mzML:scan:1655,107,0.008320
+3384201,human reference material,31,314,0.8500,mzspec:MSV000095787:ccms_peak/NIST_omni_2_DDA.mzML:scan:2696,31,0.09873
+Homo sapiens_rheumatoid arthritis,Homo sapiens_rheumatoid arthritis,28,693,0.9100,mzspec:MSV000084556:ccms_peak/Raw_data/FD028_T3.mzML:scan:1546,28,0.04040
+3384304,QC_pool_BSH,25,48,0.8600,mzspec:MSV000097665:peak/mzML/Rep3/Total_pool_3_rep3.mzML:scan:5087,25,0.5208
+3384320,blank,20,5668,1.0000,mzspec:MSV000082433:ccms_peak/raw/20161102_Amerindian_Plate3/blank_extractionsolvent_1.mzML:scan:1726,20,0.003529
+Homo sapiens_human immunodeficiency virus infectious disease,Homo sapiens_human immunodeficiency virus infectious disease,17,693,0.8500,mzspec:MSV000092833:peak/HNRC_mzml/P1_G3_Sample_X3167088.mzML:scan:1843,17,0.02453
+Homo sapiens_healthy,Homo sapiens_healthy,13,14605,0.8900,mzspec:MSV000084794:peak/converted_data/1GU.mzXML:scan:2353,13,0.0008901
+Homo sapiens_unknown,Homo sapiens_unknown,11,13769,0.8900,mzspec:ST002320:HaffnerEtAl_2022_MS_Data/1GU.mzXML:scan:2353,11,0.0007989
+3384222,anti-inflammatory,10,358,0.9100,mzspec:MSV000084556:ccms_peak/Raw_data/FD028_T3.mzML:scan:1546,10,0.02793
+3384229,"Addiction (opioid, methamphetamine)",10,358,0.8100,mzspec:MSV000083664:ccms_peak/mzxml/Non_Buffered/Non_Buffer_Samples/S103_RB5_01_42160.mzML:scan:1047,10,0.02793
+3384191,human diet,5,1812,0.8300,mzspec:MSV000083825:ccms_peak/Positive/Fecal/Rox_diet_D003d-14.mzML:scan:1533,19,0.01049
+3384271,Salmonella,5,658,0.8800,mzspec:MSV000102205:peak/mzML_2/sample_117.mzML:scan:7605,5,0.007599
+Mus musculus_feces,Mus musculus_feces,5,7382,0.8800,mzspec:MSV000102205:peak/mzML_2/sample_117.mzML:scan:7605,5,0.0006773
+A7VQ44,A7VQ44_[Clostridium] leptum DSM 753,5,5,0.8800,mzspec:MSV000096661:ccms_peak/April_BSH_Screening/April_BSH_Screening/P1_D10_cluster460_A7VQ44.mzML:scan:2031,5,1.000
+A0A414Q275,A0A414Q275_Fusobacterium mortiferum,5,5,0.8600,mzspec:MSV000096661:ccms_peak/April_BSH_Screening/April_BSH_Screening/P1_F9_cluster406_A0A414Q275.mzML:scan:2048,5,1.000
+C0ERS1,C0ERS1_Anaerobutyricum hallii DSM 3353,5,5,0.8600,mzspec:MSV000097112:peak/Exploris_pilot/P1_D4_cluster129_C0ERS1.mzML:scan:4894,5,1.000
+A0A1Q6PYZ4,A0A1Q6PYZ4_Faecalibacterium sp. CAG:74_58_120,5,5,0.8200,mzspec:MSV000097112:peak/Exploris_pilot/P1_F7_cluster277_A0A1Q6PYZ4.mzML:scan:4905,5,1.000
+A0A7W2FPE8,A0A7W2FPE8_Vibrio marinisediminis,5,5,0.7600,mzspec:MSV000097665:peak/mzML/Rep1/P2_E3_Vibrio_A0A7W2FPE8.mzML:scan:3287,5,1.000
+15,Soil,4,738,0.8500,mzspec:MSV000083475:ccms_peak/RAW/PLATE5/5G3_4_43_mousseau-88-s073-a02.mzML:scan:1391,4,0.005420
+3384224,Mediterranean-DASH,4,1072,0.8300,mzspec:MSV000088646:ccms_peak/Plate_02_RAW/220636_BL.mzML:scan:1410,4,0.003731
+A0A078S2R5,A0A078S2R5_Bacteroides uniformis str. 3978 T3 ii,4,5,0.8700,mzspec:MSV000096661:ccms_peak/April_BSH_Screening/April_BSH_Screening/P1_B2_cluster23_A0A078S2R5.mzML:scan:2027,4,0.8000
+A0A3E4LQA4,A0A3E4LQA4_[Ruminococcus] lactaris,4,5,0.8500,mzspec:MSV000097112:peak/Exploris_pilot/P1_H7_cluster308_A0A3E4LQA4.mzML:scan:5004,4,0.8000
+A0A6N3FX58,A0A6N3FX58_Paraprevotella clara,4,5,0.8100,mzspec:MSV000096661:ccms_peak/April_BSH_Screening/April_BSH_Screening/P1_C8_cluster362_A0A6N3FX58.mzML:scan:1983,4,0.8000
+Homo sapiens_inflammatory bowel disease,Homo sapiens_inflammatory bowel disease,4,615,0.7700,mzspec:MSV000087942:ccms_peak/Plate_01_RAW/Tube_014.mzML:scan:1372,4,0.006504
+A0A1C7H271,A0A1C7H271_Bacteroides caecimuris,3,5,0.8600,mzspec:MSV000096661:ccms_peak/April_BSH_Screening/April_BSH_Screening/P1_G1_cluster13_A0A1C7H271.mzML:scan:2030,3,0.6000
+A0A414M9L3,A0A414M9L3_Bacteroides eggerthii,3,5,0.8500,mzspec:MSV000096661:ccms_peak/April_BSH_Screening/April_BSH_Screening/P1_C6_cluster239_A0A414M9L3.mzML:scan:2007,3,0.6000
+A0A396KEZ6,A0A396KEZ6_Clostridium sp. AM22-11AC,3,5,0.8300,mzspec:MSV000096661:ccms_peak/April_BSH_Screening/April_BSH_Screening/P1_H6_cluster257_A0A396KEZ6.mzML:scan:2033,3,0.6000
+A0A316R4M9,A0A316R4M9_Clostridiales bacterium,3,5,0.8200,mzspec:MSV000096661:ccms_peak/April_BSH_Screening/April_BSH_Screening/P1_B10_cluster427_A0A316R4M9.mzML:scan:1988,3,0.6000
+A0A1C5MV31,A0A1C5MV31_uncultured Clostridium sp.,3,5,0.8200,mzspec:MSV000096661:ccms_peak/April_BSH_Screening/April_BSH_Screening/P1_A8_cluster314_A0A1C5MV31.mzML:scan:1980,3,0.6000
+A0A1C5MIH1,A0A1C5MIH1_uncultured Clostridium sp.,3,5,0.7900,mzspec:MSV000097665:peak/mzML/Rep1/P1_E9_cluster398_A0A1C5MIH1.mzML:scan:5044,3,0.6000
+R7PBA0,R7PBA0_Prevotella sp. CAG:617,3,5,0.7600,mzspec:MSV000097665:peak/mzML/Rep3/P1_E8_cluster365_R7PBA0_rep3.mzML:scan:3308,3,0.6000
+A0A1C5PCN0,A0A1C5PCN0_uncultured Clostridium sp.,3,5,0.7600,mzspec:MSV000097112:peak/Exploris_pilot/P1_G2_cluster44_A0A1C5PCN0.mzML:scan:4938,3,0.6000
+411469,G000173975 | Anaerobutyricum hallii DSM 3353,2,2,0.8400,mzspec:MSV000095648:peak/mzml_2/Eubacterium_hallii_DSM_3353_1.mzML:scan:3112,2,1.000
+411474,G000154425 | Coprococcus eutactus ATCC 27759,2,14,0.8200,mzspec:MSV000095648:peak/mzml_2/Coprococcus_eutactus_ATCC_27759_2.mzML:scan:3033,2,0.1429
+3384315,human sleep disruption,2,597,0.7800,mzspec:MSV000080627:ccms_peak/Raw/PositiveMode/Stool/ONR_Stool_26.mzML:scan:1669,2,0.003350
+BBD47700,BBD47700,2,0,0.8600,mzspec:MSV000096661:ccms_peak/April_BSH_Screening/April_BSH_Screening/P2_B2_Lactobacillus_PVA_BBD47700.mzML:scan:2027,2,
+A0A942AQR8,A0A942AQR8_Barnesiella sp.,2,5,0.8500,mzspec:MSV000096661:ccms_peak/April_BSH_Screening/April_BSH_Screening/P1_E12_cluster726_A0A942AQR8.mzML:scan:2004,2,0.4000
+A0A6I3NAM9,A0A6I3NAM9_Turicibacter sanguinis,2,5,0.8400,mzspec:MSV000097112:peak/Exploris_pilot/P1_H11_cluster581_A0A6I3NAM9.mzML:scan:4344,2,0.4000
+A0A3D0HN78,A0A3D0HN78_Lachnospiraceae bacterium,2,5,0.8300,mzspec:MSV000096661:ccms_peak/April_BSH_Screening/April_BSH_Screening/P1_B12_cluster586_A0A3D0HN78.mzML:scan:2009,2,0.4000
+Homo sapiens_metabolic dysfunction-associated steatotic liver disease,Homo sapiens_metabolic dysfunction-associated steatotic liver disease,2,137,0.8300,mzspec:MSV000096602:ccms_peak/mzmL/N1210_Wk12_STLM5.mzML:scan:2600,2,0.01460
+A0A1C6FDU7,A0A1C6FDU7_uncultured Ruminococcus sp.,2,5,0.8200,mzspec:MSV000097112:peak/Exploris_pilot/P1_G12_cluster830_A0A1C6FDU7.mzML:scan:4894,2,0.4000
+A0A1C6E6X3,A0A1C6E6X3_uncultured Ruminococcus sp.,2,5,0.8200,mzspec:MSV000097665:peak/mzML/Rep2/P1_B3_cluster56_A0A1C6E6X3_rep2.mzML:scan:5398,2,0.4000
+A0A2T3FKY8,A0A2T3FKY8_Clostridium fessum,2,5,0.8100,mzspec:MSV000097665:peak/mzML/Rep3/P1_H2_cluster47_A0A2T3FKY8_rep3.mzML:scan:5366,2,0.4000
+Q8Y5J3,Q8Y5J3_Listeria monocytogenes EGD-e,2,5,0.8100,mzspec:MSV000097112:peak/Exploris_pilot/P2_F1_Listeria_BSH_Q8Y5J3.mzML:scan:5026,2,0.4000
+A0A357TN00,A0A357TN00_Oscillospiraceae bacterium,2,5,0.8000,mzspec:MSV000097665:peak/mzML/Rep2/P1_G8_cluster383_A0A357TN00_rep2.mzML:scan:3518,2,0.4000
+A0A1Y3TDY5,A0A1Y3TDY5_Massilimicrobiota sp. An80,2,5,0.7900,mzspec:MSV000097665:peak/mzML/Rep3/P1_G9_cluster417_A0A1Y3TDY5_rep3.mzML:scan:5368,2,0.4000
+A0A1C5S406,A0A1C5S406_uncultured Eubacterium sp.,2,5,0.7900,mzspec:MSV000097112:peak/Exploris_pilot/P1_D1_cluster8_A0A1C5S406.mzML:scan:4917,2,0.4000
+A0A0M6WSM3,A0A0M6WSM3_Agathobacter rectalis,2,5,0.7900,mzspec:MSV000097665:peak/mzML/Rep1/P1_F2_cluster40_A0A0M6WSM3.mzML:scan:3619,2,0.4000
+A0A1C5L0B6,A0A1C5L0B6_uncultured Blautia sp.,2,5,0.7800,mzspec:MSV000096661:ccms_peak/April_BSH_Screening/April_BSH_Screening/P1_A6_cluster218_A0A1C5L0B6.mzML:scan:1976,2,0.4000
+A0A1C5LGL2,A0A1C5LGL2_uncultured Blautia sp.,2,5,0.7500,mzspec:MSV000097112:peak/Exploris_pilot/P1_C4_cluster119_A0A1C5LGL2.mzML:scan:4862,2,0.4000
+A0A373HJM3,A0A373HJM3_Catenibacterium sp. AM22-15,2,5,0.7500,mzspec:MSV000097112:peak/Exploris_pilot/P1_E11_cluster560_A0A373HJM3.mzML:scan:4423,2,0.4000
+A0A1C5M2J2,A0A1C5M2J2_uncultured Ruminococcus sp.,2,5,0.7400,mzspec:MSV000097665:peak/mzML/Rep1/P1_C9_cluster392_A0A1C5M2J2.mzML:scan:3342,2,0.4000
+A0A1Q6E5Z9,A0A1Q6E5Z9_Alistipes sp. 56_11,2,5,0.7300,mzspec:MSV000097112:peak/Exploris_pilot/P1_A10_cluster424_A0A1Q6E5Z9.mzML:scan:4455,2,0.4000
+13,Simple food,1,2,0.7500,mzspec:MSV000097112:peak/Exploris_pilot/Total_pool_13.mzML:scan:4983,1,0.5000
+411470,G025152275 | Mediterraneibacter gnavus ATCC 29149,1,8,0.8100,mzspec:MSV000088570:ccms_peak/In_Vitro_RAW_Data/Plate_D_In_VITRO/Ruminococcus_gnavus_ATCC29149_T72_BileSaltsAdded.mzML:scan:1375,1,0.1250
+469588,Bacteroides sp. 2_1_22,1,2,0.8300,mzspec:MSV000095648:peak/mzml_2/Bacteroides_sp_2_1_22_1.mzML:scan:3075,1,0.5000
+483218,G000434155 | Bacteroides pectinophilus ATCC 43243,1,2,0.8200,mzspec:MSV000095648:peak/mzml_2/Bacteroides_pectinophilus_ATCC_43243_2.mzML:scan:3012,1,0.5000
+545696,G000157995 | Holdemania filiformis DSM 12042,1,2,0.7600,mzspec:MSV000095648:peak/mzml_2/Holdemania_filiformis_DSM_12042_1.mzML:scan:3005,1,0.5000
+622312,G000174195 | Roseburia inulinivorans DSM 16841,1,2,0.7500,mzspec:MSV000095648:peak/mzml_2/Roseburia_inulinivorans_DSM_16841_1.mzML:scan:2981,1,0.5000
+3384226,"ileocolonic resection, colectomy",1,367,0.7100,mzspec:MSV000082221:ccms_peak/mzxml_files/samples/PLCL21394_RG3_01_28298.mzML:scan:934,1,0.002725
+3384227,sleeve gastrectomy,1,89,0.8400,mzspec:MSV000093167:peak/Samples/12.mzXML:scan:2711,1,0.01124
+3384234,city jungle,1,385,0.9200,mzspec:MSV000082433:ccms_peak/raw/20161102_Amerindian_Plate3/M-448.mzML:scan:1655,1,0.002597
+3384238,"anti-inflammatory, western",1,40,0.7500,mzspec:MSV000097333:peak/mzml/ID_03.mzML:scan:7494,1,0.02500
+3384311,rat prebiotic,1,465,0.7700,mzspec:MSV000082582:ccms_peak/raw_files/samples/day_neg1/control_food/51_Control_CDR_HC_1.mzML:scan:1527,1,0.002151
+3384312,Chronic disruption of rhythms,1,465,0.7700,mzspec:MSV000082582:ccms_peak/raw_files/samples/day_neg1/control_food/51_Control_CDR_HC_1.mzML:scan:1527,1,0.002151
+Homo sapiens_negative human immunodeficiency virus infectious disease,Homo sapiens_negative human immunodeficiency virus infectious disease,1,92,0.8400,mzspec:MSV000092833:peak/HNRC_mzml/P2_F9_Sample_X3160773.mzML:scan:1880,1,0.01087
+A0A1Q6SNA2,A0A1Q6SNA2_Roseburia sp. CAG:10041_57,1,5,0.8400,mzspec:MSV000097112:peak/Exploris_pilot/P2_A1_cluster870_A0A1Q6SNA2.mzML:scan:5004,1,0.2000
+Homo sapiens_obesity,Homo sapiens_obesity,1,353,0.8400,mzspec:MSV000093167:peak/Samples/12.mzXML:scan:2711,1,0.002833
+A0A1Y3QT37,A0A1Y3QT37_Alistipes onderdonkii,1,5,0.8400,mzspec:MSV000097665:peak/mzML/Rep2/P1_D3_cluster70_A0A1Y3QT37_rep2.mzML:scan:3570,1,0.2000
+A0A349QN89,A0A349QN89_Roseburia sp.,1,5,0.8300,mzspec:MSV000097112:peak/Exploris_pilot/P1_H3_cluster103_A0A349QN89.mzML:scan:4861,1,0.2000
+A0A1C5X749,A0A1C5X749_uncultured Ruminococcus sp.,1,5,0.8300,mzspec:MSV000096661:ccms_peak/April_BSH_Screening/April_BSH_Screening/P1_A11_cluster526_A0A1C5X749.mzML:scan:2000,1,0.2000
+A0A1C5VKY6,A0A1C5VKY6_uncultured Coprococcus sp.,1,5,0.8300,mzspec:MSV000097112:peak/Exploris_pilot/P1_E4_cluster144_A0A1C5VKY6.mzML:scan:4368,1,0.2000
+Mus musculus_cecum,Mus musculus_cecum,1,967,0.8100,mzspec:MSV000097964:peak/mzml/sample_213.mzML:scan:6402,1,0.001034
+A0A174ZD20,A0A174ZD20_[Eubacterium] siraeum,1,5,0.8100,mzspec:MSV000097112:peak/Exploris_pilot/P1_C5_cluster178_A0A174ZD20.mzML:scan:4905,1,0.2000
+A0A2V1JL81,A0A2V1JL81_Eubacterium ramulus,1,5,0.8000,mzspec:MSV000097112:peak/Exploris_pilot/P1_A7_cluster264_A0A2V1JL81.mzML:scan:4949,1,0.2000
+A0A0G8G768,A0A0G8G768_Ligilactobacillus ruminis,1,5,0.8000,mzspec:MSV000097112:peak/Exploris_pilot/P1_G4_cluster149_A0A0G8G768.mzML:scan:4402,1,0.2000
+A0A416W0A8,A0A416W0A8_Eubacterium sp. AF15-50,1,5,0.8000,mzspec:MSV000097665:peak/mzML/Rep2/P2_B1_cluster900_A0A416W0A8_rep2.mzML:scan:5378,1,0.2000
+A0A0M6WMX1,A0A0M6WMX1_Roseburia inulinivorans,1,5,0.8000,mzspec:MSV000097112:peak/Exploris_pilot/P1_G3_cluster98_A0A0M6WMX1.mzML:scan:4402,1,0.2000
+A0A1Q6K9G3,A0A1Q6K9G3_Clostridium sp. 42_12,1,5,0.8000,mzspec:MSV000096661:ccms_peak/April_BSH_Screening/April_BSH_Screening/P1_B7_cluster265_A0A1Q6K9G3.mzML:scan:2017,1,0.2000
+A0A1C6A728,A0A1C6A728_uncultured Clostridium sp.,1,5,0.7900,mzspec:MSV000096661:ccms_peak/April_BSH_Screening/April_BSH_Screening/P1_H4_cluster168_A0A1C6A728.mzML:scan:2028,1,0.2000
+Homo sapiens_unhealthy (NOS),Homo sapiens_unhealthy (NOS),1,2053,0.7900,mzspec:MSV000082629:ccms_peak/raw_files/samples/15NAVY02_V1_20151121.mzML:scan:1716,1,0.0004871
+A0A3N2MZX6,A0A3N2MZX6_Muribaculaceae bacterium Isolate-102 (HZI),1,5,0.7900,mzspec:MSV000097665:peak/mzML/Rep2/P1_D8_cluster363_A0A3N2MZX6_rep2.mzML:scan:5334,1,0.2000
+rep2,rep2,1,0,0.7900,mzspec:MSV000097665:peak/mzML/Rep2/P2_B2_Lactobacillus_PVA_BBD47700_rep2.mzML:scan:3297,1,
+A0A096KTH7,A0A096KTH7_Collinsella sp. 4_8_47FAA,1,5,0.7800,mzspec:MSV000096661:ccms_peak/April_BSH_Screening/April_BSH_Screening/P1_E1_cluster10_A0A096KTH7.mzML:scan:1999,1,0.2000
+A0A1Q6M5M7,A0A1Q6M5M7_Clostridium sp. CAG:307_30_263,1,5,0.7800,mzspec:MSV000096661:ccms_peak/April_BSH_Screening/April_BSH_Screening/P1_A12_cluster582_A0A1Q6M5M7.mzML:scan:2016,1,0.2000
+B5D243,B5D243_Phocaeicola plebeius DSM 17135,1,5,0.7800,mzspec:MSV000097112:peak/Exploris_pilot/P1_A4_cluster111_B5D243.mzML:scan:4874,1,0.2000
+A0A1C5V0T2,A0A1C5V0T2_uncultured Roseburia sp.,1,5,0.7800,mzspec:MSV000097665:peak/mzML/Rep3/P1_F3_cluster86_A0A1C5V0T2_rep3.mzML:scan:5312,1,0.2000
+Homo sapiens_Alzheimer's disease,Homo sapiens_Alzheimer's disease,1,2845,0.7700,mzspec:MSV000094515:peak/mzML/42754474.mzML:scan:1557,1,0.0003515
+Rattus norvegicus_feces,Rattus norvegicus_feces,1,682,0.7700,mzspec:MSV000082582:ccms_peak/raw_files/samples/day_neg1/control_food/51_Control_CDR_HC_1.mzML:scan:1527,1,0.001466
+Homo sapiens_schizophrenia,Homo sapiens_schizophrenia,1,246,0.7700,mzspec:MSV000087612:ccms_peak/Plate02/X00176599.mzML:scan:1379,1,0.004065
+A0A174Z2R4,A0A174Z2R4_Lachnospira eligens,1,5,0.7700,mzspec:MSV000096661:ccms_peak/April_BSH_Screening/April_BSH_Screening/P1_A5_cluster169_A0A174Z2R4.mzML:scan:1988,1,0.2000
+A0A0D8IVP2,A0A0D8IVP2_Ruthenibacterium lactatiformans,1,5,0.7600,mzspec:MSV000097112:peak/Exploris_pilot/P1_B9_cluster391_A0A0D8IVP2.mzML:scan:4874,1,0.2000
+A0A316LWP8,A0A316LWP8_Lachnospiraceae bacterium,1,5,0.7500,mzspec:MSV000097665:peak/mzML/Rep3/P1_H8_cluster387_A0A316LWP8_rep3.mzML:scan:5385,1,0.2000
+B7AVX6,B7AVX6_[Bacteroides] pectinophilus ATCC 43243,1,5,0.7500,mzspec:MSV000097665:peak/mzML/Rep3/P1_B11_cluster537_B7AVX6_rep3.mzML:scan:3595,1,0.2000
+A0A3E2XR62,A0A3E2XR62_Coprococcus catus,1,5,0.7400,mzspec:MSV000097112:peak/Exploris_pilot/P1_F12_cluster791_A0A3E2XR62.mzML:scan:4873,1,0.2000
+A0A096DGB7,A0A096DGB7_Flavonifractor plautii 1_3_50AFAA,1,5,0.7400,mzspec:MSV000097665:peak/mzML/Rep2/P1_D6_cluster245_A0A096DGB7_rep2.mzML:scan:5066,1,0.2000
+A0A358VEZ8,A0A358VEZ8_Lachnospiraceae bacterium,1,5,0.7300,mzspec:MSV000097665:peak/mzML/Rep2/P1_F4_cluster145_A0A358VEZ8_rep2.mzML:scan:5378,1,0.2000
+rep3,rep3,1,0,0.7200,mzspec:MSV000097665:peak/mzML/Rep3/P2_B2_Lactobacillus_PVA_BBD47700_rep3.mzML:scan:5367,1,
+Homo sapiens_Crohn's disease,Homo sapiens_Crohn's disease,1,1437,0.7100,mzspec:MSV000082221:ccms_peak/mzxml_files/samples/PLCL21394_RG3_01_28298.mzML:scan:934,1,0.0006959
+A0A0F5JPH2,A0A0F5JPH2_Parabacteroides goldsteinii DSM 19448 = WAL 12034,1,5,0.7000,mzspec:MSV000097665:peak/mzML/Rep1/P1_H5_cluster213_A0A0F5JPH2.mzML:scan:2957,1,0.2000

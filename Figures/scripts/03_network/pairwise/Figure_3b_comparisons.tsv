@@ -1,0 +1,3 @@
+Query_feature	Query_mz	Query_RT_min	Enalapril_node	Enalapril_mz	Enalapril_RT_min	Delta_mz_query_minus_reference	Modified_cosine	Matched_peaks_including_precursor	Matched_peaks_excluding_precursor	Tolerance_Da	Comparison_type
+25762	280.15435083508385	5.279002	42815	377.2068702484914	6.081499	-97.0525194134	0.8382164558	12	11	0.02	Pairwise spectral comparison
+25762	280.15435083508385	5.279002	44194	377.2069670067056	6.3398743	-97.0526161716	0.7899412406	10	9	0.02	Pairwise spectral comparison

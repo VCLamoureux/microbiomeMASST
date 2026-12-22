@@ -1,0 +1,8 @@
+Reference library,Chemical scope,Spectra queried,Unique structures queried,Mean spectra / structure,Median spectra / structure,Structures with ≥1 match,"Any-spectrum 
+hit rate","One spectrum 
+standardized hit rate"
+GNPS-N-ACYL-LIPIDS-MASSQL,N-acyl lipids,3061,851,3.6,1,659,0.7744,0.7493
+BILELIB19,Bile acids and related conjugates,4985,456,10.93,6,423,0.9276,0.6551
+GNPS-SYNTHESIS-CARNITINES,Synthetic carnitine conjugates,1556,848,1.83,1,211,0.2488,0.1909
+Enveda,"Predominantly synthetic chemical space 
+with limited expected biological representation",1162794,185015,6.28,6,5174,0.028,0.0068

@@ -1,0 +1,21 @@
+Group,Sample group,MatchedFiles,ReferenceFiles,BestCosine,ExampleUSI,SubtreeMatchedFiles,Occurrence
+Mus musculus_feces,Mus musculus_feces,102,7382,0.9400,mzspec:MSV000082973:ccms_peak/haddad_IH_IC_july2018/mzxml_files_fecal/A35_139_21.mzML:scan:1301,102,0.01382
+Rattus_cecum,Rattus_cecum,71,0,0.9200,mzspec:MSV000083083:ccms_peak/raw_files/palmer_plate4/00077E9B55.mzML:scan:1559,71,
+Homo sapiens_feces,Homo sapiens_feces,32,12861,1.0000,mzspec:MSV000081351:ccms_peak/mzXML_Files/Rhee_1/38915.mzXML:scan:1899,32,0.002488
+3384298,QC_blank_monoculture,25,195,0.9000,mzspec:MSV000090755:ccms_peak/Raw/3BO.mzML:scan:2141,25,0.1282
+Homo sapiens_not applicable,Homo sapiens_not applicable,17,34,0.8200,mzspec:MSV000093072:ccms_peak/RAW/BLANK_2.mzML:scan:1535,17,0.5000
+Homo sapiens_metabolic dysfunction-associated steatotic liver disease,Homo sapiens_metabolic dysfunction-associated steatotic liver disease,17,0,0.8100,mzspec:MSV000093072:ccms_peak/RAW/ETHANASH_15_V2.mzML:scan:1517,17,
+Homo sapiens_healthy,Homo sapiens_healthy,8,14605,0.8100,mzspec:MSV000093072:ccms_peak/RAW/ETHANASH_8_V2.mzML:scan:1519,8,0.0005478
+Mus musculus_ileum,Mus musculus_ileum,6,690,0.9200,mzspec:MSV000081343:ccms_peak/mzXML/Ileum/EZ454.mzXML:scan:1655,6,0.008696
+Mus musculus_cecum,Mus musculus_cecum,5,967,0.7800,mzspec:MSV000081477:ccms_peak/mzXML/Plate6/C190_GD3_01_901.mzML:scan:986,5,0.005171
+3385059,mice sleep disruption (group not specified),4,445,0.9100,mzspec:MSV000080629:ccms_peak/mzXML/Samples/5.mzXML:scan:1526,4,0.008989
+animal_feces,animal_feces,4,108,0.8300,mzspec:MSV000086131:ccms_peak/Feces/Sample-1D5.mzML:scan:1902,4,0.03704
+3384284,inulin,3,96,0.9000,mzspec:MSV000084753:ccms_peak/raw/F14_5.mzML:scan:2782,3,0.03125
+Homo sapiens_milk,Homo sapiens_milk,3,3317,0.8900,mzspec:MSV000091789:ccms_peak/Samples_raw/Hypo_2_Mouse/ME_C1_B14.mzML:scan:1257,3,0.0009044
+animal_bile,animal_bile,3,1606,0.7200,mzspec:MSV000085120:ccms_peak/Plate12/BAX992_2x_GC2_01_24727.mzML:scan:919,3,0.001868
+428126,G000154805 | Thomasclavelia spiroformis DSM 1552,2,2,0.8500,mzspec:MSV000095648:peak/mzml_2/Clostridium_spiroforme_DSM_1552_1.mzML:scan:2661,2,1.000
+3384239,high-fat,2,776,0.8000,mzspec:MSV000088845:peak/pos_mzml/Hyp1.mzML:scan:4628,2,0.002577
+A0A414Q275,A0A414Q275_Fusobacterium mortiferum,2,5,0.7200,mzspec:MSV000097665:peak/mzML/Rep2/P1_F9_cluster406_A0A414Q275_rep2.mzML:scan:4003,2,0.4000
+3384316,international space station,1,2011,0.8900,mzspec:MSV000094203:peak/3DMM_neg_mzML/Samples/Samples/P8_D1.mzML:scan:2149,1,0.0004973
+3384949,Group_2_medium_fast_mix_2_72,1,3,0.8500,mzspec:MSV000096589:ccms_peak/raw_rerun/group2_F3T72.mzML:scan:6483,1,0.3333
+A0A6I3NAM9,A0A6I3NAM9_Turicibacter sanguinis,1,5,0.8300,mzspec:MSV000097665:peak/mzML/Rep1/P1_H11_cluster581_A0A6I3NAM9.mzML:scan:4246,1,0.2000

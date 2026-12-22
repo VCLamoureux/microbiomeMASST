@@ -1,317 +1,341 @@
-## Many files from that script are too big to upload to github. If needed, please reach out to me and will be happy to send the original files
-# Set working directory
-setwd("/Users/vincentlamoureux/Library/CloudStorage/")
+# Figure 3a | Desprolyl-enalapril | MZmine feature 25762 | Drug mixture 6
+# Inputs: UCSD_updated_iimn_2_quant.csv and UCSD_updated_iimn_2.mgf.
+# In RStudio: source this file. It looks in the input directory and working directory
+# or opens a file chooser. It never writes to the input files.
+# Command line: Rscript Figure_3a_feature_25762_v3.R <quant.csv> <spectra.mgf> [output_folder]
+# Dependencies: install.packages(c("data.table", "BiocManager"))
+#               BiocManager::install("limma")
+# Implements the Fig. 3a analysis only. All calculations start with the two
+# exports. The calculation runs offline.
+# The vector PDF includes the panel letter. Place at top left at 100%.
 
-# load packages 
-library(tidyverse)
-library(reshape2)
+check <- function(ok, reason) if (!isTRUE(ok)) stop(reason, call. = FALSE)
+target <- 25762L
+communities <- paste0("Group", 1:4)
+groups <- c("Control", communities)
+display <- c("Control", "fast", "medium-fast", "medium-slow", "slow")
 
-# remove mzml and peak area extensions
-strip_mzml <- function(x) gsub("\\.mzML$", "", x)
-rm_peak_area <- function(x) gsub(" Peak area", "", x)
+# Cross-check the MGF independently. Keep the complete CSV feature family for
+# empirical Bayes fitting and multiplicity correction, even for rows without MS/MS.
+spectrum_for <- function(path, id) {
+  lines <- trimws(readLines(path, warn = FALSE))
+  starts <- which(lines == "BEGIN IONS")
+  ends <- which(lines == "END IONS")
+  key <- which(lines == paste0("FEATURE_ID=", id))
+  check(length(key) == 1L && length(starts) == length(ends),
+        "The MGF must contain one unambiguous entry for feature 25762.")
+  k <- findInterval(key, starts)
+  check(k > 0L && key < ends[k], "Incomplete MGF entry.")
+  b <- lines[starts[k]:ends[k]]
+  field <- function(name) {
+    prefix <- paste0(name, "=")
+    v <- b[startsWith(b, prefix)]
+    check(length(v) == 1L, paste("Missing or repeated MGF field", name))
+    substring(v, nchar(prefix) + 1L)
+  }
+  npeaks <- sum(grepl("^[0-9.]+[[:space:]]+[0-9.]+", b))
+  check(npeaks == as.integer(field("Num peaks")) && npeaks > 0L &&
+        as.integer(field("SCANS")) == id && field("MSLEVEL") == "2",
+        "MGF spectrum ID, MS level or fragment count mismatch.")
+  raw_scan <- as.integer(sub(".*:([0-9]+)[^0-9]*$", "\\1", field("SOURCE_SCAN_USI")))
+  list(feature = id, mz = as.numeric(field("PEPMASS")), rt_s = as.numeric(field("RTINSECONDS")),
+       file = field("FILENAME"), raw_scan = raw_scan, peaks = npeaks, block = b)
+}
 
-# files to excluse as they have been rerun
-file_to_exclude <- c(
-  "group3_B2T0.mzML","group3_B3T72.mzML","group3_B6T0.mzML","group3_B7T72.mzML",
-  "group3_D10T0.mzML","group3_D11T72.mzML","group3_D2T0.mzML",
-  "group3_D5T0.mzML","group3_D6T0.mzML","group3_D9T72.mzML",
-  "pool_qc_groups_26.mzML","pool_qc_groups_27.mzML","sixmix_24.mzML")
+# Map complete filenames to plate positions. Columns 2 through 11 are drug
+# mixtures 1 through 10. Use the timestamped acquisitions for the ten paired filenames.
+design_for <- function(headers) {
+  pattern <- "^(BHI|group[1-4])_([B-G])(10|11|[2-9])T(0|72)(_[0-9]{14})?\\.mzML Peak area$"
+  cols <- grep(pattern, headers, value = TRUE)
+  v <- function(k) sub(pattern, paste0("\\", k), cols)
+  src <- v(1)
+  a <- data.frame(column = cols, filename = sub(" Peak area$", "", cols),
+                  group = ifelse(src == "BHI", "Control", paste0("Group", substring(src, 6))),
+                  well = paste0(v(2), v(3)), mix = as.integer(v(3)) - 1L,
+                  time = as.integer(v(4)), timestamped = nzchar(v(5)), stringsAsFactors = FALSE)
+  paired_wells <- c("B2T0","B3T72","B6T0","B7T72","D10T0","D11T72","D2T0","D5T0","D6T0","D9T72")
+  untimed_filenames <- paste0("group3_", paired_wells, ".mzML")
+  repeated <- sub("_[0-9]{14}\\.mzML$", ".mzML", a$filename[a$timestamped])
+  check(identical(sort(repeated), sort(untimed_filenames)) && all(untimed_filenames %in% a$filename),
+        "Unexpected file pairing. Check the sample metadata.")
+  a <- a[!a$filename %in% untimed_filenames, ]
+  check(nrow(a) == 300L && !anyDuplicated(a$filename) &&
+        !anyDuplicated(a[c("group", "well", "time")]) && all(table(a$mix, a$group, a$time) == 3L),
+        "Expected three independent wells in each mixture, group and time cell.")
+  a <- a[order(a$mix, match(a$group, groups), a$time, a$well), ]
+  a$replicate <- rep(1:3, nrow(a)/3L)
+  a$slot <- 2L * (match(a$group, groups) - 1L) + 1L + as.integer(a$time == 72L)
+  a
+}
 
-exclude_stds <- c("GCDCA_20uM.mzML","GCA_20uM.mzML","TDCA_20uM.mzML", "TCA_20uM.mzML","CA_20uM.mzML")
+# One limma fit per mixture, with all 38,008 features, 10 cell means and 30 wells.
+# Both one-sided tests use a zero null on log2(area + 1000). The observed
+# effect cutoff of 1 is applied separately, after the single Holm correction.
+fit_mix <- function(areas, design_rows, feature_row) {
+  z <- log2(areas[, design_rows$column, drop = FALSE] + 1000)
+  cell <- factor(paste0(design_rows$group, "_T", design_rows$time))
+  X <- model.matrix(~ 0 + cell)
+  colnames(X) <- levels(cell)
+  check(qr(X)$rank == 10L && nrow(X) == 30L, "Unexpected design matrix.")
+  sources <- diag(ncol(X))
+  colnames(sources) <- rownames(sources) <- colnames(X)
+  # Secondary contrasts are included as in the manuscript analysis.
+  medium <- sources[, "Control_T72"] - sources[, "Control_T0"]
+  K <- do.call(cbind, lapply(communities, function(g) {
+    t72 <- sources[, paste0(g, "_T72")]
+    delta <- t72 - sources[, paste0(g, "_T0")]
+    cbind(delta, t72 - sources[, "Control_T72"], delta - medium)
+  }))
+  K <- cbind(K, medium)
+  fit <- limma::eBayes(limma::contrasts.fit(limma::lmFit(z, X), K))
+  constant <- rowSums(z != z[, 1L]) == 0L
+  component <- function(j) {
+    beta <- fit$coefficients[, j, drop = FALSE]
+    se <- sqrt(fit$s2.post) * fit$stdev.unscaled[, j, drop = FALSE]
+    valid <- is.finite(se) & se > 0 & is.finite(beta) & is.finite(fit$df.total) &
+             fit$df.total > 0 & !constant
+    p <- pt(beta / se, df = fit$df.total, lower.tail = FALSE)
+    p[!valid | !is.finite(p)] <- 1
+    list(p = p, effect = beta[feature_row, ], p_target = p[feature_row, ])
+  }
+  temporal <- component(c(1L, 4L, 7L, 10L))
+  versus_medium <- component(c(2L, 5L, 8L, 11L))
+  joint <- pmax(temporal$p, versus_medium$p)
+  list(p = joint, summary = data.frame(
+    feature = target, mixture = design_rows$mix[1], community = communities,
+    t72_vs_t0_log2fc = temporal$effect, t72_vs_t0_p_up = temporal$p_target,
+    group_vs_ctrl_log2fc = versus_medium$effect, group_vs_ctrl_p_up = versus_medium$p_target,
+    p_joint = joint[feature_row, ], row.names = NULL))
+}
 
-# import metadata
-metadata <- readr::read_csv("OneDrive-UniversityofCalifornia,SanDiegoHealth/Postdoc_UCSD/Postdoc_projects/Main_project/Drug_screening/Drug_metabolites/metadata_drug_metabolites.csv")
-metadata <- metadata |>
-  dplyr::mutate( ATTRIBUTE_time   = as.numeric(stringr::str_extract(filename, "(?<=T)\\d+")), ATTRIBUTE_growth = paste0(ATTRIBUTE_time, "_", ATTRIBUTE_groups)) |>
-  dplyr::filter(!filename %in% file_to_exclude) |>
-  dplyr::mutate(
-    ATTRIBUTE_drug_mixture = dplyr::case_when(
-      stringr::str_detect(filename, "B2|C2|D2|E2|F2|G2")   ~ "drug_mix_1",
-      stringr::str_detect(filename, "B3|C3|D3|E3|F3|G3")   ~ "drug_mix_2",
-      stringr::str_detect(filename, "B4|C4|D4|E4|F4|G4")   ~ "drug_mix_3",
-      stringr::str_detect(filename, "B5|C5|D5|E5|F5|G5")   ~ "drug_mix_4",
-      stringr::str_detect(filename, "B6|C6|D6|E6|F6|G6")   ~ "drug_mix_5",
-      stringr::str_detect(filename, "B7|C7|D7|E7|F7|G7")   ~ "drug_mix_6",
-      stringr::str_detect(filename, "B8|C8|D8|E8|F8|G8")   ~ "drug_mix_7",
-      stringr::str_detect(filename, "B9|C9|D9|E9|F9|G9")   ~ "drug_mix_8",
-      stringr::str_detect(filename, "B10|C10|D10|E10|F10|G10") ~ "drug_mix_9",
-      stringr::str_detect(filename, "B11|C11|D11|E11|F11|G11") ~ "drug_mix_10",
-      TRUE ~ ATTRIBUTE_drug_mixture))
+analyse <- function(csv, mgf) {
+  ms <- spectrum_for(mgf, target)
+  headers <- names(data.table::fread(csv, nrows = 0L, check.names = FALSE))
+  a <- design_for(headers)
+  meta <- c("row ID", "row m/z", "row retention time")
+  dat <- data.table::fread(csv, select = c(meta, a$column), check.names = FALSE,
+                           data.table = FALSE, showProgress = FALSE)
+  check(nrow(dat) == 38008L && !anyNA(dat[[1]]) && !anyDuplicated(dat[[1]]),
+        "Unexpected feature universe. Use the complete UCSD_updated_iimn_2 export.")
+  i <- match(target, dat[[1]])
+  check(!is.na(i) && abs(dat[[2]][i] - ms$mz) < 1e-4 &&
+        abs(dat[[3]][i] * 60 - ms$rt_s) < 0.02 &&
+        abs(ms$mz - 280.15435) < 1e-4 && abs(ms$rt_s - 316.74) < 0.02 &&
+        ms$file == "group1_B7T72.mzML" && ms$raw_scan == 4638L,
+        "Feature ID, m/z, RT or source scan does not match the Figure 3a export.")
+  areas <- as.matrix(dat[a$column])
+  check(is.numeric(areas) && all(is.finite(areas)) && all(areas >= 0),
+        "Resolve missing, non-numeric or negative peak areas before fitting.")
+  rownames(areas) <- as.character(dat[[1]])
+  family <- array(1, c(nrow(areas), 4, 10))
+  for (m in 1:10) {
+    fit <- fit_mix(areas, a[a$mix == m, ], i)
+    family[, , m] <- fit$p
+    if (m == 6L) stats <- fit$summary
+  }
+  stopifnot(length(family) == 1520320L, all(is.finite(family)))
+  corrected <- array(p.adjust(as.vector(family), method = "holm"), dim(family))
+  stats$holm_family_size <- length(family)
+  stats$p_joint_holm <- corrected[i, , 6]
+  stats$passes <- with(stats, p_joint_holm < .05 & t72_vs_t0_log2fc >= 1 &
+                         group_vs_ctrl_log2fc >= 1)
+  z <- a[a$mix == 6L, ]
+  z$area <- as.numeric(areas[i, z$column])
+  check(nrow(z) == 30L && all(table(z$slot) == 3L) && all(stats$passes) &&
+        all(stats$p_joint_holm > 0), "Check the Figure 3a selection and contrasts.")
+  check(all(z$area[z$time == 0 | z$group == "Control"] == 0) &&
+          max(z$area) < 47500, "Check the assay controls or the fixed plotting range.")
+  list(wells = z, stats = stats, spectrum = ms, design = a)
+}
 
-# import randomized sequence
-randomized_sequence <- readr::read_csv("OneDrive-UniversityofCalifornia,SanDiegoHealth/Postdoc_UCSD/Postdoc_projects/Main_project/Drug_screening/Drug_metabolites/normal_flow_randomized_10_10_2024_order.csv")
-colnames(randomized_sequence) <- as.character(unlist(randomized_sequence[1, ]))
-randomized_sequence <- randomized_sequence[-1, ]
-colnames(randomized_sequence)[2] <- "filename"
-randomized_sequence$Order <- as.numeric(randomized_sequence$Order)
+# The placement and lettering follow the figure artwork.
+# Units are PostScript points from the top left of the 98 x 166 pt panel.
+# Illustrator's visible bounds include both halves of a centred outline.
+dot_diameter_mm <- 0.864
+dot_stroke_pt <- 0.25
+dot_radius_pt <- (dot_diameter_mm * 72 / 25.4 - dot_stroke_pt) / 2
 
-# import quality control
-drift <- readr::read_csv(
-  "OneDrive-UniversityofCalifornia,SanDiegoHealth/Postdoc_UCSD/Postdoc_projects/Main_project/Drug_screening/Drug_metabolites/Normal_flow/MZmine_output/output/others_quant_mzmine")
-colnames(drift)[1] <- "Feature"
-
-feature_table <- readr::read_csv(
-  "OneDrive-UniversityofCalifornia,SanDiegoHealth/Postdoc_UCSD/Postdoc_projects/Main_project/Drug_screening/Drug_metabolites/Normal_flow/MZmine_output/output/others_iimn_fbmn_quant_drug_metabolites_2.csv") |>
-  dplyr::rename_all(rm_peak_area)
-
-annotations <- readr::read_tsv(
-  "OneDrive-UniversityofCalifornia,SanDiegoHealth/Postdoc_UCSD/Postdoc_projects/Main_project/Drug_screening/Drug_metabolites/Normal_flow/bdd2bea069514fa7871cfe517c388df3/nf_output/library/merged_results_with_gnps.tsv")
-annotations$`#Scan#` <- as.character(annotations$`#Scan#`)
-annotations <- annotations |> dplyr::rename(Feature = `#Scan#`)
-
-info_feature <- feature_table[, 1:3]
-colnames(info_feature) <- c("Feature", "mz", "RT")
-info_feature$Feature <- as.character(info_feature$Feature)
-
-info_feature_name <- dplyr::left_join(info_feature, annotations, by = "Feature")
-
-# transpose table
-data_transpose <- feature_table |>
-  tibble::column_to_rownames("row ID") |>
-  dplyr::select(dplyr::contains(".mzML")) |>
-  t() |>
-  as.data.frame() |>
-  tibble::rownames_to_column("filename") |>
-  dplyr::filter(!filename %in% file_to_exclude, !filename %in% exclude_stds)
-
-# check the RT drift of the internal standard
-feature_row <- drift |> dplyr::filter(Feature == 43281)
-rt_columns  <- feature_row |> dplyr::select(dplyr::contains("RT"))
-
-rt_data <- tidyr::gather(rt_columns, key = "filename", value = "RT")
-rt_data$filename <- gsub(".mzML Feature RT", "", rt_data$filename)
-
-rt_data_ordered <- rt_data |>
-  dplyr::left_join(randomized_sequence, by = "filename") |>
-  dplyr::filter(!filename %in% c(
-    "GCDCA_20uM","GCA_20uM","TDCA_20uM","TCA_20uM","CA_20uM",
-    "Blank_1","pool_qc_groups_26_20241026094150")) |>
-  dplyr::mutate(Order = as.numeric(Order)) |>
-  dplyr::arrange(Order)
-
-rt_stats <- rt_data |>
-  dplyr::summarise(
-    Mean_RT     = mean(RT, na.rm = TRUE),
-    SD_RT       = sd(RT, na.rm = TRUE),
-    Variance_RT = var(RT, na.rm = TRUE))
-
-ggplot(rt_data_ordered, aes(x = reorder(filename, Order), y = RT)) +
-  geom_point() +
-  theme_minimal() +
-  theme(axis.text.x = element_text(angle = 90, vjust = 0.5, hjust = 1)) +
-  labs(x = "Filename", y = "Retention Time (RT)", title = "Retention Time Drift for Feature 9183")
-
-# check the intensity drift of the internal standard
-feature_row_peakarea <- drift |> dplyr::filter(Feature == 43281)
-peakarea_columns <- feature_row_peakarea |> dplyr::select(dplyr::contains("Peak"))
-peakarea_data <- tidyr::gather(peakarea_columns, key = "filename", value = "Peak")
-peakarea_data$filename <- gsub(".mzML Peak area", "", peakarea_data$filename)
-
-peakarea_data_ordered <- peakarea_data |>
-  dplyr::left_join(randomized_sequence, by = "filename") |>
-  dplyr::arrange(Order) |>
-  dplyr::filter(!stringr::str_detect(filename, "pool|sixmix"))
-
-peakarea_stats <- peakarea_data |>
-  dplyr::summarise(
-    Mean_peakarea = mean(Peak, na.rm = TRUE),
-    SD_peakarea   = sd(Peak, na.rm = TRUE),
-    Variance_peakarea = var(Peak, na.rm = TRUE))
-
-ggplot(peakarea_data_ordered, aes(x = reorder(filename, Order), y = Peak)) +
-  geom_point() +
-  theme_minimal() +
-  theme(axis.text.x = element_text(angle = 90, vjust = 0.5, hjust = 1)) +
-  labs(x = "Filename", y = "peakarea", title = "peakarea Drift for Feature 9183")
-
-# check the QCmix samples
-data_sixmix <- data_transpose |> dplyr::filter(stringr::str_detect(filename, "sixmix"))
-data_sixmix$filename <- strip_mzml(data_sixmix$filename)
-data_sixmix$filename <- gsub("Peak area", "", data_sixmix$filename)
-
-sixmix_feature_info <- data.frame(
-  Feature     = colnames(data_sixmix)[-1],
-  Mean_sixmix = data_sixmix |> tibble::column_to_rownames("filename") |> colMeans(),
-  SD_sixmix   = data_sixmix |> tibble::column_to_rownames("filename") |> apply(2, sd)) |>
-  dplyr::mutate(CV_sixmix = SD_sixmix / Mean_sixmix) |>
-  dplyr::filter(Mean_sixmix > 0) |>
-  dplyr::arrange(dplyr::desc(Mean_sixmix))
-
-sixmix_feature_info_name <- dplyr::left_join(
-  sixmix_feature_info, info_feature_name, by = "Feature") |>
-  dplyr::select("Feature","Mean_sixmix","SD_sixmix","CV_sixmix","mz","RT","Compound_Name")
-
-# Pool
-data_pool <- data_transpose |> dplyr::filter(stringr::str_detect(filename, "pool"))
-data_pool$filename <- strip_mzml(data_pool$filename)
-data_pool$filename <- gsub("Peak area", "", data_pool$filename)
-
-pool_feature_info <- data.frame(
-  Feature   = colnames(data_pool)[-1],
-  Mean_pool = data_pool |> tibble::column_to_rownames("filename") |> colMeans(),
-  SD_pool   = data_pool |> tibble::column_to_rownames("filename") |> apply(2, sd)) |>
-  dplyr::mutate(CV_pool = SD_pool / Mean_pool) |>
-  dplyr::filter(Mean_pool > 0) |>
-  dplyr::arrange(dplyr::desc(Mean_pool))
-
-# Blank
-data_blank <- data_transpose |> dplyr::filter(stringr::str_detect(filename, "Blank"))
-blank_feature_info <- data.frame(
-  Feature    = colnames(data_blank)[-1],
-  Mean_blank = data_blank |> tibble::column_to_rownames("filename") |> colMeans(),
-  SD_blank   = data_blank |> tibble::column_to_rownames("filename") |> apply(2, sd)) |>
-  dplyr::mutate(CV_blank = SD_blank / Mean_blank) |>
-  dplyr::filter(Mean_blank > 0) |>
-  dplyr::arrange(dplyr::desc(Mean_blank))
-
-# Samples only
-data_sample <- data_transpose |>
-  dplyr::left_join(metadata |> dplyr::select(filename, ATTRIBUTE_type), by = "filename") |>
-  dplyr::filter(ATTRIBUTE_type %in% c("sample","Control")) |>
-  dplyr::select(-ATTRIBUTE_type)
-
-sample_feature_info <- data.frame(
-  Feature      = colnames(data_sample)[-1],
-  Mean_sample  = data_sample |> tibble::column_to_rownames("filename") |> colMeans(),
-  SD_sample    = data_sample |> tibble::column_to_rownames("filename") |> apply(2, sd)) |>
-  dplyr::mutate(CV_sample = SD_sample / Mean_sample) |>
-  dplyr::filter(Mean_sample > 0) |>
-  dplyr::arrange(dplyr::desc(Mean_sample))
-
-pool_feature_info_name   <- dplyr::left_join(pool_feature_info,   info_feature_name, by = "Feature")
-sample_feature_info_name <- dplyr::left_join(sample_feature_info, info_feature_name, by = "Feature")
-blank_feature_info_name  <- dplyr::left_join(blank_feature_info,  info_feature_name, by = "Feature")
-
-
-specified_features <- c("49329","58714","25210","43281","26159","31815")
-
-# remove features 
-feature_to_remove <- blank_feature_info |>  
-  left_join(pool_feature_info) |> 
-  dplyr::filter(Mean_blank > 0) |> 
-  dplyr::mutate(pool_Blank = Mean_pool/Mean_blank) |> 
-  dplyr::filter(pool_Blank < 5 | is.na(pool_Blank)) |> 
-  dplyr::bind_rows(blank_feature_info |> dplyr::filter(Feature %in% specified_features)) |> 
-  dplyr::distinct(Feature, .keep_all = TRUE)
-
-# Remove any features listed in 'feature_to_remove'
-data_clean <- data_transpose |> 
-  dplyr::select(-c(feature_to_remove$Feature))
-
-# Features to be removed samples/QCmix < 5
-feature_to_remove_qcmix <- sixmix_feature_info |> 
-  left_join(pool_feature_info) |> 
-  dplyr::filter(Mean_sixmix > 0) |> 
-  dplyr::mutate(pool_Mix = Mean_pool/Mean_sixmix) |> 
-  dplyr::filter(pool_Mix < 5 | is.na(pool_Mix)) |> 
-  dplyr::filter(!(Feature %in% feature_to_remove$Feature))
-
-# Data with QCmix removal, pool, blanks
-data_clean2 <- data_clean |> 
-  dplyr::select(-c(feature_to_remove_qcmix$Feature)) |> 
-  dplyr::filter(!str_detect(filename, "sixmix|pool|Blank"))
-
-data_clean_transpose <- data_clean2 |>
-  tibble::column_to_rownames("filename") |>
-  t() |>
-  as.data.frame() |>
-  tibble::rownames_to_column("Feature")
-
-# pivot longer
-df_melted <- reshape2::melt(
-  data_clean_transpose,
-  id.vars = "Feature",
-  variable.name = "filename",
-  value.name = "Peak_Area")
-df_melted$filename <- strip_mzml(df_melted$filename)
-df_melted_filtered <- df_melted |>
-  dplyr::filter(!stringr::str_detect(filename, "sixmix|Blank|pool")) |>
-  dplyr::mutate(
-    Group = stringr::str_extract(filename, "^[^_]+"),
-    ATTRIBUTE_time  = as.numeric(stringr::str_extract(filename, "(?<=T)\\d+")),
-    ATTRIBUTE_growth = paste0(Group, "_", ATTRIBUTE_time))
-
-metadata_filtered <- metadata
-metadata_filtered$filename <- strip_mzml(metadata_filtered$filename)
-
-df_melted_plot <- df_melted_filtered |>
-  dplyr::filter(Feature == "37650") |>
-  dplyr::left_join(metadata_filtered |> dplyr::select(filename, ATTRIBUTE_drug_mixture), by = "filename") |>
-  dplyr::filter(ATTRIBUTE_drug_mixture %in% c("drug_mix_6"))
-#write_csv(df_melted_plot, "OneDrive-UniversityofCalifornia,SanDiegoHealth/Postdoc_UCSD/Postdoc_projects/Main_project/enalapril_proline_drugmix6.csv")
-# Calculate the t-test
-tt_res <- df_melted_plot %>%
-  dplyr::mutate(
-    Peak_Area      = as.numeric(Peak_Area),
-    ATTRIBUTE_time = as.numeric(ATTRIBUTE_time)) %>%
-  dplyr::filter(ATTRIBUTE_time %in% c(0, 72), !is.na(Peak_Area)) %>%
-  dplyr::group_by(Feature, Group) %>%
-  dplyr::group_modify(~{
-    dat <- .x
-    n0  <- sum(dat$ATTRIBUTE_time == 0,  na.rm = TRUE)
-    n72 <- sum(dat$ATTRIBUTE_time == 72, na.rm = TRUE)
-    m0  <- mean(dat$Peak_Area[dat$ATTRIBUTE_time == 0],  na.rm = TRUE)
-    m72 <- mean(dat$Peak_Area[dat$ATTRIBUTE_time == 72], na.rm = TRUE)
-    
-    if (n0 >= 2 && n72 >= 2) {
-      tt <- t.test(Peak_Area ~ factor(ATTRIBUTE_time), data = dat, var.equal = TRUE)
-      tibble::tibble(
-        n_0 = n0, n_72 = n72,
-        mean_0 = m0, mean_72 = m72,
-        diff_72_minus_0 = m72 - m0,
-        t_stat = unname(tt$statistic),
-        df     = unname(tt$parameter),
-        p_value = tt$p.value
-      )
-    } else {
-      tibble::tibble(
-        n_0 = n0, n_72 = n72,
-        mean_0 = m0, mean_72 = m72,
-        diff_72_minus_0 = m72 - m0,
-        t_stat = NA_real_, df = NA_real_, p_value = NA_real_
-      )
+make_panel <- function(a) {
+  items <- list()
+  add <- function(type, name, ...) {
+    items[[length(items) + 1L]] <<- list(type = type, name = name, ...)
+  }
+  dark <- "#231F20"
+  line <- function(name, x, y, x2, y2, width = .556, colour = "#000000")
+    add("line", name, x = x, y = y, x2 = x2, y2 = y2, width = width, colour = colour)
+  label <- function(name, s, x, y, size = 6, face = 1L, rotate = 0, colour = dark)
+    add("label", name, s = s, x = x, y = y, size = size, face = face,
+        rotate = rotate, align = 0, colour = colour)
+  # Draw actual well areas. Horizontal offsets separate coincident wells.
+  x <- c(33.9916,40.1183,46.2424,52.3690,58.4931,64.6171,70.7438,76.8679,82.9945,89.1186)
+  y <- function(area) 107.4644 - 17.50 * area / 1e4
+  fill <- c("#4DB3E6","#FFB74D","#A5D6A7","#FF8A65","#9575CD")
+  ink  <- c("#1976D2","#F57C00","#388E3C","#D84315","#5E35B1")
+  label("Panel", "a", 2.5552, 11.5154, 12, 2, colour = "#241F20")
+  label("Title", paste("Feature",target), 37.0635, 19.9783, 7, 2, colour = "#000000")
+  line("Y axis", 30.3161, 22.9336, 30.3161, 111.5079)
+  line("X axis", 30.3161, 111.5079, 92.7941, 111.5079)
+  for (j in 0:4) {
+    yy <- y(j * 10000)
+    line(paste("Y tick", j), 28.468, yy, 30.3161, yy)
+    label(paste("Y label",j), as.character(j), 24.1294, yy + 2.0593)
+  }
+  label("Area units", "Peak area (10", 20.7769, 88.0376, 6, 2, 90)
+  label("Area exponent", "4", 18.7788, 49.6731, 3.498, 2, 90)
+  label("Area units close", ")", 20.7769, 47.7278, 6, 2, 90)
+  label("Time unit", "Time (h)", 8.8101, 118.6301, 5.7429)
+  time_x <- c(32.3857,36.7812,44.5723,49.1172,57.1064,61.6514,69.2930,73.8379,81.3438,85.8887)
+  gx <- c(38.8770,51.4482,63.1943,75.6572,87.9087)
+  gy <- c(146.5208,135.8626,160.8652,163.5312,138.5293)
+  for (j in seq_len(5L)) {
+    line(paste(groups[j],"time span"), x[2*j-1], 122.3010, x[2*j], 122.3010, .5,dark)
+    label(paste(groups[j],"name"),display[j],gx[j],gy[j],6,2,90)
+  }
+  for (i in seq_along(x)) {
+    z <- a$wells[a$wells$slot == i, ]
+    z <- z[order(z$area, z$filename), ]
+    j <- (i+1L) %/% 2L
+    tag <- paste(target, groups[j], paste(z$time[1], "h"), sep = " | ")
+    h <- x[i]
+    line(paste(tag,"tick"),h,111.5079,h,113.3587)
+    label(paste(tag,"time"),as.character(z$time[1]),time_x[i],118.698)
+    # Inclusive quartiles. All three observations lie within 1.5 IQR of the box.
+    q <- as.numeric(quantile(z$area, 0:4/4, type = 7))
+    yy <- y(q)
+    if (q[1] < q[5]) {
+      line(paste(tag,"lower whisker"), h, yy[1], h, yy[2], .2793)
+      line(paste(tag,"upper whisker"), h, yy[4], h, yy[5], .2793)
+      add("box", paste(tag,"IQR"), x = h-1.225, y = yy[4], w = 2.45,
+          h = yy[2]-yy[4], fill = fill[j], width = .2793, colour = "#000000")
     }
-  }) %>%
-  dplyr::ungroup() %>%
-  dplyr::mutate(p_adj_BH = p.adjust(p_value, method = "BH")) %>%
-  dplyr::arrange(Feature, Group)
+    line(paste(tag,"median"), h-1.225, yy[3], h+1.225, yy[3])
+    dx <- if (i %in% c(4L,8L)) c(-1,1,0) else if (i==10L) c(0,1,-1) else c(0,-1,1)
+    # Match the order of the outlines where wells overlap.
+    draw_order <- c("213","321","132","312","312","132","321","312","213","132")
+    for (r in as.integer(strsplit(draw_order[i], "", fixed=TRUE)[[1]])) {
+      add("dot",paste(tag,z$filename[r],z$area[r],sep = " | "),x = h + 1.74*dx[r],
+          y = y(z$area[r]), radius = dot_radius_pt, fill = ink[j],
+          width = dot_stroke_pt, colour = dark)
+    }
+  }
+  # Keep the manuscript's regular lowercase p, e and raised exponent.
+  # All digits come from the joint Holm analysis above.
+  px <- c(50.5757,63.2676,75.2744,87.6899)
+  py <- c(82.8069,91.8372,71.6712,78.5842)
+  bx <- c(46.4766,58.4931,71.1973,83.2481)
+  by <- c(50.3969,94.3158,72.7039,79.4915)
+  for (i in 1:4) {
+    tag <- paste(communities[i],"joint Holm p")
+    sci <- strsplit(sprintf("%.2e", a$stats$p_joint_holm[i]), "e", fixed = TRUE)[[1]]
+    line(paste(tag,"span"),bx[i],by[i],bx[i]+if(i==2L) 6.3655 else 5.8454,by[i],.5,dark)
+    label(paste(tag,"mantissa"),paste0("p = ",sci[1],"e"),px[i],py[i],6,1,90,"#000000")
+    label(paste(tag,"power"),as.character(as.integer(sci[2])),
+          px[i]-1.9981,py[i]-25.1895,3.498,1,90,"#000000")
+  }
+  stopifnot(sum(vapply(items, function(o) o$type == "dot", logical(1))) == 30L)
+  items
+}
 
-tt_res
+panel_pdf <- function(items, path) {
+  # Use native Arial on the Mac and a portable Helvetica fallback elsewhere.
+  use_mac <- isTRUE(capabilities("aqua"))
+  if (use_mac) {
+    grDevices::quartz(type = "pdf", file = path, width = 98/72,
+                      height = 166/72, family = "Arial", bg = "transparent",
+                      title = "Figure 3a | Feature 25762")
+  } else {
+    grDevices::pdf(path, width = 98/72, height = 166/72, family = "Helvetica",
+                   useDingbats = FALSE, version = "1.4", bg = "transparent",
+                   title = "Figure 3a | Feature 25762")
+  }
+  on.exit(dev.off())
+  grid::grid.newpage()
+  pt <- function(x) grid::unit(x, "bigpts")
+  for (o in items) {
+    x <- o$x
+    y <- 166 - o$y
+    if (o$type == "label") {
+      gp <- grid::gpar(col = o$colour, fontsize = o$size, fontface = o$face,
+                       fontfamily = if (use_mac) "Arial" else "Helvetica")
+      grid::grid.text(o$s, x = pt(x), y = pt(y), hjust = 0, vjust = 0,
+                      rot = o$rotate, gp = gp)
+    } else {
+      gp <- grid::gpar(col = o$colour, lwd = o$width * 96/72,
+                       lineend = "butt", linejoin = "mitre")
+      if (o$type == "line") grid::grid.lines(pt(c(x, o$x2)), pt(c(y, 166-o$y2)), gp = gp)
+      if (o$type == "box") {
+        gp$fill <- grDevices::adjustcolor(o$fill, alpha.f = 128/255)
+        grid::grid.rect(pt(x),pt(y),pt(o$w),pt(o$h),just=c("left","top"),gp=gp)
+      }
+      if (o$type == "dot") {
+        gp$fill <- o$fill
+        grid::grid.circle(pt(x),pt(y),r=pt(o$radius),gp=gp)
+      }
+    }
+  }
+  invisible(path)
+}
 
-# colors to plot
-custom_colors        <- c("#4DB3E6","#FFB74D","#A5D6A7","#FF8A65","#9575CD")
-custom_colors_darker <- c("#1976D2","#F57C00","#388E3C","#D84315","#5E35B1")
 
-df_melted_plot_1 <- ggplot(df_melted_plot, aes(x = ATTRIBUTE_growth, y = Peak_Area, fill = Group)) +
-  geom_boxplot(aes(fill = Group), color = "black", size = 0.5, alpha = 0.5, width = 0.4, outlier.shape = NA) +
-  geom_jitter(aes(color = Group), shape = 19, position = position_jitter(0.15), size = 6, alpha = 1, stroke = NA) +
-  scale_fill_manual(values = custom_colors) +
-  scale_color_manual(values = custom_colors_darker) +
-  labs(x = "Condition", y = "Raw peak area") +
-  theme_minimal(base_size = 22) +
-  theme(
-    plot.title   = element_text(size = 22, face = "bold", hjust = 0.5),
-    axis.title.x = element_text(size = 22),
-    axis.title.y = element_text(size = 22),
-    axis.text.x  = element_text(angle = 90, vjust = 1, hjust = 1, size = 22),
-    axis.text.y  = element_text(size = 22),
-    legend.position = "none",
-    strip.text   = element_text(size = 8),
-    axis.line    = element_line(color = "black"),
-    panel.grid.major = element_blank(),
-    panel.grid.minor = element_blank(),
-    axis.ticks   = element_line(color = "black"),
-    axis.ticks.length = unit(0.25, "cm"))
+# Run from the console, RStudio's Source button or Rscript.
+run_figure3a <- function(csv, mgf, output) {
+  for (pkg in c("limma","data.table")) {
+    check(requireNamespace(pkg, quietly = TRUE), paste("Install",pkg,"as described at the top."))
+  }
+  check(file.exists(csv) && file.exists(mgf), "Supply the quantification CSV and MGF paths.")
+  a <- analyse(csv, mgf)
+  objs <- make_panel(a)
+  dir.create(output, recursive = TRUE, showWarnings = FALSE)
+  check(dir.exists(output), "Cannot create the output folder.")
+  target_file <- function(name) file.path(output, name)
+  panel_pdf(objs, target_file("Figure_3a_feature_25762_v3.pdf"))
+  z <- a$wells
+  # Same column names as the source-data tab. Keep the complete timestamp.
+  plot_data <- data.frame(Feature = target, filename = sub("\\.mzML$", "", z$filename),
+                          Peak_Area = z$area, Group = sub("_.*$", "", z$filename),
+                          ATTRIBUTE_time = z$time)
+  write.csv(plot_data, target_file("Source_data_Fig_3a_feature_25762_v3.csv"), row.names = FALSE)
+  write.csv(a$stats, target_file("Figure_3a_joint_Holm_v3.csv"), row.names = FALSE)
+  writeLines(a$spectrum$block, target_file("Feature_25762.mgf"))
+  write.csv(a$design[,c("filename","mix","group","time","well","replicate","timestamped")],
+            target_file("UCSD_300_files_used.csv"), row.names = FALSE)
+  record <- c(sprintf("Quantification file: %s | MD5 %s",basename(csv),tools::md5sum(csv)),
+              sprintf("Spectra file: %s | MD5 %s",basename(mgf),tools::md5sum(mgf)),
+              sprintf("MGF feature %d | m/z %.5f | %.2f s | %s | source scan %d",
+                      target,a$spectrum$mz,a$spectrum$rt_s,a$spectrum$file,a$spectrum$raw_scan),
+              "All 38,008 features x 10 mixtures x 4 communities in one Holm family.",
+              "Raw peak area plotted. Two one-sided moderated tests on log2(area + 1000).",
+              "Control = medium only. Three distinct wells per group and time. No pairing.",
+              "Markers: 0.864 mm outside diameter including a centred 0.25 pt stroke.",
+              "The p labels use the joint Holm-adjusted results.",
+              capture.output(sessionInfo()))
+  writeLines(record, target_file("Figure_3a_run_record.txt"))
+  print(a$stats[, c("community", "t72_vs_t0_log2fc", "p_joint_holm")], row.names = FALSE)
+  message("Saved panel a and the corresponding data in ", normalizePath(output))
+  invisible(a)
+}
 
-df_melted_plot_1
-#ggsave("enalapril_proline.pdf", df_melted_plot_1, width = 5, height = 7, dpi = 900)
-
-
-
-
-
-
-
-
-
-
+local({
+  args <- if (interactive()) character() else commandArgs(trailingOnly = TRUE)
+  # Prefer a pair next to the script when using a self-contained download.
+  src <- grep("^--file=", commandArgs(), value = TRUE)
+  script_dir <- if (length(src)) dirname(normalizePath(sub("^--file=", "", src[1L]), mustWork = FALSE)) else getwd()
+  frames <- sys.frames()
+  source_files <- unlist(lapply(frames,function(f) f$ofile), use.names=FALSE)
+  if (length(source_files)) script_dir <- dirname(normalizePath(tail(source_files,1L), mustWork = FALSE))
+  locate <- function(name, dirs) {
+    files <- file.path(unique(dirs), name)
+    if (any(file.exists(files))) return(files[which(file.exists(files))[1L]])
+    if (interactive()) {
+      message("Select ", name)
+      return(file.choose())
+    }
+    stop("Missing ", name, ". Provide both paths as described at the top.")
+  }
+  quant <- if (length(args) >= 1L) args[1] else
+    locate("UCSD_updated_iimn_2_quant.csv", c(file.path(script_dir,"input"), script_dir, getwd()))
+  mgf <- if (length(args) >= 2L) args[2] else
+    locate("UCSD_updated_iimn_2.mgf", c(dirname(quant), file.path(script_dir,"input"), getwd()))
+  out <- if (length(args) >= 3L) args[3] else file.path(dirname(quant), "Figure_3a_25762_v3")
+  run_figure3a(quant, mgf, out)
+})

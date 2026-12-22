@@ -1,0 +1,9 @@
+filtering_threshold,pct_structures_any_nacyl_lipids,pct_structures_any_bilelib19,pct_structures_any_carnitine_synthetic,pct_structures_any_enveda,pct_one_spectrum_standardized_nacyl_lipids,pct_one_spectrum_standardized_bilelib19,pct_one_spectrum_standardized_carnitine_synthetic,pct_one_spectrum_standardized_enveda,n_structures_enveda,ratio_bilelib19_to_enveda_any
+"cosine >= 0.70, >= 4 matched ions",77.4383,92.7632,24.8821,2.7965,74.9313,65.5103,19.0893,0.6755,5174,33
+"cosine >= 0.80, >= 4 matched ions",73.208,90.7895,19.8113,1.1572,70.2475,57.5985,14.6501,0.2601,2141,78
+"cosine >= 0.90, >= 4 matched ions",65.5699,80.2632,14.033,0.3913,60.7944,41.315,9.3896,0.082,724,205
+"cosine >= 0.70, >= 6 matched ions",59.342,91.2281,13.3255,0.1086,52.9286,59.8824,9.4641,0.0223,201,840
+"cosine >= 0.80, >= 6 matched ions",56.8743,89.2544,11.7925,0.0443,50.0684,53.2193,8.2456,0.0094,82,2014
+"cosine >= 0.90, >= 6 matched ions",52.9965,78.5088,10.0236,0.0065,45.864,38.4194,6.44,0.0022,12,12104
+"cosine >= 0.90, >= 8 matched ions",28.5546,75.2193,5.1887,0.0016,22.6651,34.1625,3.005,0.0003,3,46389
+"cosine >= 0.95, >= 8 matched ions",27.3796,62.9386,4.0094,0,21.6332,23.3874,2.1156,0,0,inf
